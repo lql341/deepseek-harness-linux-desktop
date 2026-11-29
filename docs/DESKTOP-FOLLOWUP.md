@@ -2,7 +2,7 @@ English | [中文](DESKTOP-FOLLOWUP.zh-CN.md)
 
 # Desktop platform follow-up
 
-Reviewed against upstream `dsh-v0.2.1-rc.5` and development commit `ce7073d51254c26cd63b22a60835b8f948deb447` on 2026-11-01. This is an implementation and evidence inventory, not a claim of complete platform parity.
+Reviewed against upstream `dsh-v0.2.2-rc.5` on 2026-11-29. This is an implementation and evidence inventory, not a claim of complete platform parity.
 
 ## Stable baseline and published package
 
@@ -10,13 +10,17 @@ Reviewed against upstream `dsh-v0.2.1-rc.5` and development commit `ce7073d51254
 
 `v0.2.1-rc.5-linux.2` is the first release built from the full series and the first signed one; `v0.2.1-rc.5-linux.1` precedes patches 0007 to 0011. Source, CI candidate and release status must be checked separately.
 
-## Base migration to dsh-v0.2.2-rc.1
+## Base migration to dsh-v0.2.2-rc.5
 
-The pinned base moved from `dsh-v0.2.1-rc.5` to `dsh-v0.2.2-rc.1`, 2623 upstream commits later; `apps/desktop` alone changes 229 files. The series re-applies to that base as six patches (0001 to 0006) and produces patched tree `d2d3f5c4c9a7e83a7cf5b2bbb230fdc982fc2786`; `git apply --3way` of the whole series on the pinned tag reproduces it locally.
+The pinned base moved from `dsh-v0.2.2-rc.1` to `dsh-v0.2.2-rc.5`, 1587 upstream commits later; `apps/desktop` alone changes 171 files, 77 of them non-merge commits under `src/` and `scripts/`. The newer base renames the installer channel from `latest` to `stable` and moves the updater HTTP executor under `src/updates/electron-updater/`, so patch 0001 now merges both instead of replacing them.
+
+The series re-applies to that base as six patches (0001 to 0006) and produces patched tree `4d9033d968a2a9e8e68c81f0db21ef462cbcc257`; `git apply --3way` of the whole series on the pinned tag reproduces it locally.
+
+The rc.2→rc.5 line is largely shared code plus three desktop-shell areas a Linux build must stay aligned with: a Host-driven startup appearance (the theme now comes from Host settings instead of a local cache), a settings-file reload and channel model that also drives the mandatory policy check after a switch, and staged release rollout plus website-installer publication in the packaging scripts. The Linux port keeps its own release feed and does not adopt the macOS/Windows publication path.
 
 The newer base already ships what three earlier patches carried as backports, so they are gone: the plugin operation history (previously patch 0009), the recovery menus and update views (previously patch 0007), and the update-presentation split. What remains is Linux-specific work: the port itself, the update gates, the SCNet setup actions, the settings-owned update and SCNet actions, and the signed release trust path, plus one packaging fix: the newer base keeps `lib/operation-report-worker.js` inside `app.asar`, and a native Worker thread needs the physical file, so patch 0006 unpacks it and rewrites the entry path.
 
-Local evidence for this series, recorded before any publish run: full `pnpm run typecheck` passes all five gates; `vitest run apps/desktop packages/client/ui-settings-general` reports 2181 passing tests with two failures that also fail on the unpatched base on this host (`macos-notarization-proxy` and `prepare-runtime-patches`, both environment-dependent); the deb builds as `deepseek-harness-0.2.2-rc.1-linux-amd64.deb` at 290989204 bytes with the Linux dependency set and the `dsh://` desktop entry. The workspace lint (`pnpm run lint`) and the focused suites for the files this series touches pass afterwards. A publish run for `v0.2.2-rc.1-linux.1` is the gate that turns this evidence into a release.
+Local evidence for this series, recorded before any publish run on 2026-11-29: full `pnpm run typecheck` passes all five gates; `vitest run apps/desktop packages/client/ui-settings-general` reports 2438 passing tests with one failure, `prepare-runtime-patches`, which only times out when the host is busy and passes alone in the same tree; `pnpm --dir apps/desktop run check:package` resolves `linux-x64 0.2.2-rc.5`; the deb builds as `deepseek-harness-0.2.2-rc.5-linux-amd64.deb` at 295975436 bytes, SHA256 `e22d4deb8fcf0c59a9e1e3f062be6cc99499519fc045c43b72eba7c9d8f4d8fa`, with the Linux dependency set, `tray.png`, the unpacked `lib/operation-report-worker.js` and `landlock-run`, and the `dsh://` desktop entry. On that deb, `ci/scnet-release-audit.mjs` passes on all six checks (56 bundle files match the signed descriptor), `ci/desktop-operation-audit.mjs` runs the packaged manager, diagnostic parser and physical Worker successfully, the packaged Electron in Node mode reports Electron 44.7.0 and Node 24.21.0, and the packaged manifest names `com.deepseek.harness`, channel `nightly` and the upstream homepage. A publish run for the next tag is the gate that turns this evidence into a release.
 
 ## Implemented in the published series
 

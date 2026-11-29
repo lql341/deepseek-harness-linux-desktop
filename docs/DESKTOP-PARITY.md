@@ -6,11 +6,11 @@ This page compares the desktop capabilities of the official macOS release with t
 
 ## Scope and evidence
 
-The official baseline is upstream `dsh-v0.2.2-rc.1`, the release that ships the macOS and Windows desktop shells. The Linux side is the active five-patch series in `patches/`; the published `v0.2.1-rc.5-linux.2` package keeps the previous series and the previous base. Each series is recorded with its own patched tree hash, so source and release states are never mixed.
+The official baseline is upstream `dsh-v0.2.2-rc.5`, the release that ships the macOS and Windows desktop shells. The Linux side is the active six-patch series in `patches/`; the published `v0.2.2-rc.1-linux.1` package keeps the previous series and the previous base. Each series is recorded with its own patched tree hash, so source and release states are never mixed.
 
 ## Verdict against the official release
 
-Every desktop-shell capability in `dsh-v0.2.2-rc.1` has a Linux implementation or an explicit platform-specific counterpart; the active series applies to that base and produces patched tree `d2d3f5c4c9a7e83a7cf5b2bbb230fdc982fc2786`. The rows left in the gap table are outside that release-parity scope by an explicit project decision: platform-intrinsic integrations (Dock, vibrancy, notarization and the official mandatory-update identity), the experimental CUA provider, distribution breadth, and features that exist only in the upstream development line. Interactive confirmation on real desktops is verification work, not missing functionality.
+Every desktop-shell capability in `dsh-v0.2.2-rc.5` has a Linux implementation or an explicit platform-specific counterpart; the active series applies to that base and produces patched tree `4d9033d968a2a9e8e68c81f0db21ef462cbcc257`. The rows left in the gap table are outside that release-parity scope by an explicit project decision: platform-intrinsic integrations (Dock, vibrancy, notarization and the official mandatory-update identity), the experimental CUA provider, distribution breadth, and features that exist only in the upstream development line. Interactive confirmation on real desktops is verification work, not missing functionality.
 
 Evidence for each row comes from the pinned upstream tree and the patched tree produced by `apply.sh`. The most useful files are `apps/desktop/src/main.ts`, `apps/desktop/src/windows-layout.ts`, `apps/desktop/src/platform-view.ts`, `apps/desktop/src/update-attention.ts`, `apps/desktop/src/command-management.ts`, `apps/desktop/scripts/electron-builder-config.mjs` and the focused desktop suites the verification workflow runs. A capability is only claimed when a test or a release gate exercises it; typecheck and a copied menu item are not platform evidence.
 
@@ -38,8 +38,8 @@ Evidence for each row comes from the pinned upstream tree and the patched tree p
 | Developer tools | Command+Option+I and a hidden menu item | F12, Ctrl+Shift+I, a visible localized menu entry and native accelerators | Covered by focused keyboard and menu tests |
 | Crash recovery | Reports under the macOS logs directory, with a native dialog | Reports under the userData logs directory, plus retrieval of a saved report from the Settings-owned menu | Real-desktop check of the reveal action and the ten-report retention |
 | Computer use | The dedicated macOS provider uses Accessibility and Screen Recording | No Linux provider exists | Needs X11 and Wayland control, accessibility trees, capture and approval tests |
-| Native file drag and new file actions | Native drag from the desktop shell | Present in the pinned `dsh-v0.2.2-rc.1` base, so the port no longer carries it | [ADR-0003](roadmap/ADR-0003-file-drag-backport.md) records that the staged backport is no longer needed; the drag interaction still needs a real-desktop pass |
-| Plugin operation history | Manager lifecycle events, a bounded journal and an isolated report Worker | Present in the pinned `dsh-v0.2.2-rc.1` base; the publish job audits the packaged manager and report Worker | Real-desktop inspection of a retrieved report |
+| Native file drag and new file actions | Native drag from the desktop shell | Present in the pinned `dsh-v0.2.2-rc.5` base, so the port no longer carries it | [ADR-0003](roadmap/ADR-0003-file-drag-backport.md) records that the staged backport is no longer needed; the drag interaction still needs a real-desktop pass |
+| Plugin operation history | Manager lifecycle events, a bounded journal and an isolated report Worker | Present in the pinned `dsh-v0.2.2-rc.5` base; the publish job audits the packaged manager and report Worker | Real-desktop inspection of a retrieved report |
 
 ## Gaps that need development
 
@@ -53,7 +53,7 @@ Evidence for each row comes from the pinned upstream tree and the patched tree p
 
 ## Development line not in the official release
 
-The pinned `dsh-v0.2.2-rc.1` baseline is the newest non-alpha source. Upstream development tags continue beyond it, and anything only present there is a planned future migration rather than a missing feature of the current release.
+The pinned `dsh-v0.2.2-rc.5` baseline is the newest non-alpha source. Upstream development tags continue beyond it, and anything only present there is a planned future migration rather than a missing feature of the current release.
 
 | Development feature | What it adds | Port status |
 | --- | --- | --- |

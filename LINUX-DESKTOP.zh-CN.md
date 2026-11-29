@@ -4,7 +4,7 @@
 
 ## 0. 范围
 
-本文记录固定基线（当前为 `dsh-v0.2.2-rc.1`）的构建与验收流程，固定携带 `dsh-scnet@0.6.13`；实际构建始终从 ci/upstream-base-tag 读取当前固定 tag。[README](README.zh.md)区分源码能力和已发布的 `v0.2.2-rc.1-linux.1` 包。历史 0.2.0 主题补丁已归档，不得混入当前补丁线。
+本文记录固定基线（当前为 `dsh-v0.2.2-rc.5`）的构建与验收流程，固定携带 `dsh-scnet@0.6.13`；实际构建始终从 ci/upstream-base-tag 读取当前固定 tag。[README](README.zh.md)区分源码能力和已发布的 `v0.2.2-rc.1-linux.1` 包。历史 0.2.0 主题补丁已归档，不得混入当前补丁线。
 
 ## 1. 构建前置
 
@@ -95,7 +95,7 @@ CUA 需要 Linux 原生权限/控制实现，新文件交互和完整插件历�
 | 不支持 linux-x64 或补丁冲突 | 全新固定基线、只用当前补丁线、完整补丁日志 |
 | 缺少 .env.linux | 复制当前模板，核对允许设置和 app ID |
 | 主机/工具链不符 | Linux x86_64、受支持 Node 和实际选择的 pnpm |
-| 依赖/Electron 下载超时 | 代理、registry 和 Electron 镜像，不通过改补丁掩盖网络失败 |
+| 依赖/Electron 下载超时 | 代理、registry 与 `ELECTRON_MIRROR`；主运行时归档另有下载上限，可用 `DSH_RESOURCE_DOWNLOAD_TIMEOUT_MS` 放宽，不通过改补丁掩盖网络失败 |
 | Office WASM 缺失 | 生产运行时闭包和 package-set 清单 |
 | 深链无效 | `xdg-mime query default x-scheme-handler/dsh` 应返回 `deepseek-harness.desktop` |
 | SCNet 配置不可用 | 物理解包脚本、可执行的配置 Python、受支持终端和可见终端输出 |

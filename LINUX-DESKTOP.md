@@ -4,7 +4,7 @@ English | [中文](LINUX-DESKTOP.zh-CN.md)
 
 ## 0. Scope
 
-This guide records the build and acceptance flow for the pinned base, currently `dsh-v0.2.2-rc.1`, including fixed `dsh-scnet@0.6.13`. Builds always read the current pinned tag from ci/upstream-base-tag. [README](README.md) distinguishes source capabilities from the published `v0.2.2-rc.1-linux.1` release. Historical 0.2.0 topic patches are archived and must not be mixed into the active series.
+This guide records the build and acceptance flow for the pinned base, currently `dsh-v0.2.2-rc.5`, including fixed `dsh-scnet@0.6.13`. Builds always read the current pinned tag from ci/upstream-base-tag. [README](README.md) distinguishes source capabilities from the published `v0.2.2-rc.1-linux.1` release. Historical 0.2.0 topic patches are archived and must not be mixed into the active series.
 
 ## 1. Build prerequisites
 
@@ -95,7 +95,7 @@ CUA requires Linux-native permissions/control. New file actions and complete plu
 | Unsupported linux-x64 or patch conflict | Fresh pinned base, active series only, and complete patch logs |
 | Missing .env.linux | Copy the current template; verify accepted settings and app ID |
 | Wrong host/toolchain | Linux x86_64, supported Node and the actual selected pnpm |
-| Dependency/Electron timeout | Proxy, registry and Electron mirror; do not change patch behavior to hide network failure |
+| Dependency/Electron timeout | Proxy, registry and `ELECTRON_MIRROR`; the primary runtime archive has its own bound, raised with `DSH_RESOURCE_DOWNLOAD_TIMEOUT_MS`. Do not change patch behavior to hide network failure |
 | Missing Office WASM | Production runtime closure and package-set inventory |
 | Dead deep link | `xdg-mime query default x-scheme-handler/dsh` should name `deepseek-harness.desktop` |
 | SCNet setup unavailable | Physical unpacked script, executable configured Python, supported terminal and visible terminal output |

@@ -6,7 +6,7 @@ This is the current to-do list for the repository. It records the tracked scope,
 
 ## Scope
 
-The tracked goal is parity with the official `dsh-v0.2.2-rc.1` desktop release on a Linux x64 deb. The pinned base moved from `dsh-v0.2.1-rc.5` to that release; the previous series stays published and is not rebuilt. The upstream development line, platform-intrinsic macOS integrations, the experimental CUA provider and additional package formats are outside this scope by decision; [desktop platform parity](DESKTOP-PARITY.md) records the verdict and the excluded rows.
+The tracked goal is parity with the official `dsh-v0.2.2-rc.5` desktop release on a Linux x64 deb. The pinned base moved from `dsh-v0.2.2-rc.1` to that release; the previous series stays published and is not rebuilt. The upstream development line, platform-intrinsic macOS integrations, the experimental CUA provider and additional package formats are outside this scope by decision; [desktop platform parity](DESKTOP-PARITY.md) records the verdict and the excluded rows.
 
 ## Released state
 
@@ -28,12 +28,12 @@ The table above describes the published package. The previous release `v0.2.1-rc
 
 | Item | Value |
 | --- | --- |
-| Pinned base | `dsh-v0.2.2-rc.1` |
+| Pinned base | `dsh-v0.2.2-rc.5` |
 | Patch series | 0001 to 0006 |
-| Patched tree | `d2d3f5c4c9a7e83a7cf5b2bbb230fdc982fc2786` |
+| Patched tree | `4d9033d968a2a9e8e68c81f0db21ef462cbcc257` |
 | Next release tag | None; a new tag is needed only when a patch changes |
 
-The active series re-applies the Linux port to the newer base. Six topics remain because the newer base already ships the plugin operation history, the recovery menus and the update views that the previous series carried as backports, and the newest base packs the operation-report worker, which patch 0006 unpacks again before it loads. A local `apply.sh` plus `git write-tree` reproduces the tree above; it differs from the released tree only by documentation records added after the release run.
+The active series re-applies the Linux port to the newer base. Six topics remain because the newer base already ships the plugin operation history, the recovery menus, the update views and the release rollouts that earlier series carried as backports, and the newest base still packs the operation-report worker, which patch 0006 unpacks again before it loads. A local `apply.sh` plus `git write-tree` reproduces the tree above; it differs from the released tree only by documentation records added after the release run.
 
 ## Open items
 
