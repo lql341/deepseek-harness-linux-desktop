@@ -6,7 +6,7 @@ This page compares the desktop capabilities of the official macOS release with t
 
 ## Scope and evidence
 
-The official baseline is upstream `dsh-v0.2.2-rc.5`, the release that ships the macOS and Windows desktop shells. The Linux side is the active six-patch series in `patches/`; the published `v0.2.2-rc.1-linux.1` package keeps the previous series and the previous base. Each series is recorded with its own patched tree hash, so source and release states are never mixed.
+The official baseline is upstream `dsh-v0.2.2-rc.5`, the release that ships the macOS and Windows desktop shells. The Linux side is the active six-patch series in `patches/`; the published `v0.2.2-rc.5-linux.1` package is the active series on that base; `v0.2.2-rc.1-linux.1` keeps the previous one. Each series is recorded with its own patched tree hash, so source and release states are never mixed.
 
 ## Verdict against the official release
 
