@@ -6,7 +6,7 @@ This is an offline, contract-first Android and HarmonyOS scaffold, separate from
 
 It has no real HTTP authentication, issuer/endpoints/redirect registration, client ID/secret, access/refresh tokens, AK/SK or private hosts. Desktop Node/Python/Bash/SSH/Notebook execution is not included.
 
-The source is the published `dsh-scnet@0.6.13` connector contract. Changes begin at canonical `scnet-hpc`, flow through `dsh-scnet`, then reach mobile adapters.
+The source is the published `dsh-scnet@0.6.18` connector contract. Changes begin at canonical `scnet-hpc`, flow through `dsh-scnet`, then reach mobile adapters.
 
 ## Offline check
 

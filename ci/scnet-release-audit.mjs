@@ -23,7 +23,8 @@ import { tmpdir } from 'node:os'
 import { basename, dirname, join, relative, resolve, sep } from 'node:path'
 import { spawnSync } from 'node:child_process'
 
-const DEFAULT_VERSION = '0.6.13'
+// The audited artifact declares its own bundle version; nothing here is pinned, so bumping the
+// bundle only changes the lock file the packaging scripts read.
 const PACKAGE_NAME = 'dsh-scnet'
 const SKILL_NAME = 'scnet-hpc'
 const DESCRIPTOR = 'desktop-packages.json'
@@ -166,6 +167,15 @@ function sensitiveContentFindings(path, text) {
   return findings
 }
 
+/** Read the bundle version the packaged runtime states, so the audit follows the artifact. */
+function declaredBundleVersion(appRoot) {
+  const manifest = json(join(appRoot, 'resources', 'app.asar', 'dsh', 'package.json'), 'runtime manifest')
+  assert(record(manifest.dependencies), 'runtime manifest: dependencies are missing')
+  const declared = manifest.dependencies[PACKAGE_NAME]
+  assert(typeof declared === 'string' && declared !== '', `runtime manifest: ${PACKAGE_NAME} is not declared`)
+  return declared
+}
+
 function runtimeEvidence(appRoot, expectedVersion, requireSetup) {
   const resources = join(appRoot, 'resources')
   const archive = join(resources, 'app.asar')
@@ -299,7 +309,7 @@ function runChild(options, appRoot, target) {
     ...(runtime === process.execPath ? [] : ['--expose-internals']),
     import.meta.filename,
     '--child-app', appRoot,
-    '--expected-version', options['expected-version'] ?? DEFAULT_VERSION,
+    ...(options['expected-version'] === undefined ? [] : ['--expected-version', options['expected-version']]),
     '--target-kind', target.kind,
     '--target-path', target.path,
     '--target-sha256', target.sha256,
@@ -316,8 +326,9 @@ function runChild(options, appRoot, target) {
 }
 
 function child(options) {
-  const expectedVersion = options['expected-version'] ?? DEFAULT_VERSION
   const appRoot = resolve(options['child-app'])
+  // Without an explicit expectation, the shipped runtime's own descriptor is the authority.
+  const expectedVersion = options['expected-version'] ?? declaredBundleVersion(appRoot)
   const packageSet = packageSetEvidence(options['package-set'], expectedVersion)
   const runtime = runtimeEvidence(appRoot, expectedVersion, options['require-setup'] === 'true')
   const evidence = {

@@ -30,7 +30,7 @@ The table above describes the published package. The previous release `v0.2.1-rc
 | --- | --- |
 | Pinned base | `dsh-v0.2.2-rc.5` |
 | Patch series | 0001 to 0006 |
-| Patched tree | `4d9033d968a2a9e8e68c81f0db21ef462cbcc257` |
+| Patched tree | `d7fa60c215aa07bec6a5baf09cd0f248eebe2849` |
 | Next release tag | None; a new tag is needed only when a patch changes |
 
 The active series re-applies the Linux port to the newer base. Six topics remain because the newer base already ships the plugin operation history, the recovery menus, the update views and the release rollouts that earlier series carried as backports, and the newest base still packs the operation-report worker, which patch 0006 unpacks again before it loads. A local `apply.sh` plus `git write-tree` reproduces the tree above; it differs from the released tree only by documentation records added after the release run.

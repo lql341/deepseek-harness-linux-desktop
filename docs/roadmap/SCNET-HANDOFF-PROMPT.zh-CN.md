@@ -31,7 +31,7 @@ gh release list -R lql341/deepseek-harness-linux-desktop --limit 8
 用 git write-tree 记录暂存区补丁树，HEAD 仍指向上游基线。
 每个上游变更都必须用新补丁表达。
 
-Desktop 固定携带 dsh-scnet@0.6.13，客户端与 Harness 整包更新。
+Desktop 固定携带 dsh-scnet@0.6.18，客户端与 Harness 整包更新。
 更新和 Configure SCNet 入口保留在设置，保留显式禁用和自定义 profile。
 补丁 0007 增加 DevTools、报告获取和更新视图；补丁 0008 修复外部 Python
 的 ASAR 路径、终端可见性和 spawn 失败。查询修复对应的当前 CI，旧成功运行不够。

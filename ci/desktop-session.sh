@@ -32,7 +32,11 @@ if [ "$PROFILE_EXPECTATION" = "disabled" ]; then
   mkdir -p "$DSH_HOME/profiles/desktop"
   printf '%s\n' '{"dsh":{"profile":{"bundles":["@deepseek-ai/dsh-base","@deepseek-ai/dsh-web-app"]}}}' \
     >"$DSH_HOME/profiles/desktop/package.json"
-  printf '%s\n' '0.6.13' >"$DSH_HOME/profiles/desktop/.dsh-scnet.disabled"
+  # The marker records which bundle version was disabled; read it from the packaged runtime so a
+  # bundle upgrade does not require editing this fixture.
+  marker_version=$(sed -n 's/.*"dsh-scnet": *"\([^"]*\)".*/\1/p' \
+    "/opt/DeepSeek Harness/resources/app.asar.unpacked/dsh/package.json" 2>/dev/null | head -1)
+  printf '%s\n' "${marker_version:-unknown}" >"$DSH_HOME/profiles/desktop/.dsh-scnet.disabled"
 elif [ "$PROFILE_EXPECTATION" = "legacy-default" ]; then
   mkdir -p "$DSH_HOME/profiles/desktop"
   printf '%s\n' '{"dsh":{"profile":{"bundles":["@deepseek-ai/dsh-base","@deepseek-ai/dsh-web-app"]}}}' \

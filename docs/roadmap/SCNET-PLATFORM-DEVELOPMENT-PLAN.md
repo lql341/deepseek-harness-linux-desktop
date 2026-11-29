@@ -9,7 +9,7 @@ Status: `in progress`. Updated 2026-11-08. Scope: Linux x64 Desktop first, then 
 | Milestone | Complete | Remaining |
 | --- | --- | --- |
 | M0 | Unpublished server handoff manual reviewed separately from OAuth2 | Formal OAuth2/API/security agreement, issuer/endpoints/scopes/callbacks, client registration and sandbox credentials |
-| M1 | Fixed `dsh-scnet@0.6.13`, offline Bundle/Skill, default activation, preserved disable/custom profiles, local diagnostics and package audit; the setup repair is verified in the published `v0.2.2-rc.1-linux.1` bytes | Record current canonical synchronization evidence |
+| M1 | Fixed `dsh-scnet@0.6.18`, offline Bundle/Skill, default activation, preserved disable/custom profiles, local diagnostics and package audit; the setup repair is verified in the published `v0.2.2-rc.1-linux.1` bytes | Record current canonical synchronization evidence |
 | M2 | Offline PKCE, callback validation/one-time consumption, structured errors, credential adapters and loopback listener | Real login, refresh, revocation, account linking and read-only OpenAPI against the formal sandbox |
 | M3 | Local readiness, Secret Service interface, offline `dsh://auth/scnet` parsing and single-instance forwarding | Login/refresh/logout/link/unlink UI/IPC, locked or absent keyring and credential cleanup acceptance |
 | M4–M6 | Contract-first Android/HarmonyOS scaffold with offline conformance | Native applications, additional CPU/distribution matrix, security response and stable release evidence |

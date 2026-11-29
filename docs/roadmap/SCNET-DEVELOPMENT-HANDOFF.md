@@ -9,7 +9,7 @@ Updated 2026-11-01. Status: `in progress`. Repositories: Linux Desktop and `dsh-
 | Item | Recorded evidence |
 | --- | --- |
 | Upstream base | `dsh-v0.2.1-rc.5`, read from `ci/upstream-base-tag` |
-| Bundle | `dsh-scnet@0.6.13`; connector vocabulary `0.1.0` |
+| Bundle | `dsh-scnet@0.6.18`; connector vocabulary `0.1.0` |
 | Last merged desktop backport | PR #6, main commit `c23d3cb6c849307d6eaaa2640016ec9b26436c8c` |
 | PR verification | Run `41278271808`: ten suites/268 tests, full typecheck, build, deb audit and installed Xvfb session passed |
 | Main verification | Run `41274912984`: passed |
@@ -46,7 +46,7 @@ Source tests cover packaged/development paths, archived-only rejection, missing 
 | Old public release preflight/publish/independent verification | `38709921855`, `38729878217`, `38731899365` |
 | Clean-runner host build ordering | `39201850282` |
 
-Those checks apply to their historical inputs. The archived topic patches and old 0.2.0 results do not describe the current active series. Canonical `0.6.10` synchronization was recorded historically; current `0.6.13` canonical-to-consumer release evidence still needs its own record. Current artifact audits derive file counts from the actual package rather than hardcoding older 55-file claims.
+Those checks apply to their historical inputs. The archived topic patches and old 0.2.0 results do not describe the current active series. Canonical `0.6.10` synchronization was recorded historically; current `0.6.18` canonical-to-consumer release evidence still needs its own record. Current artifact audits derive file counts from the actual package rather than hardcoding older 55-file claims.
 
 ## External dependency and security limits
 

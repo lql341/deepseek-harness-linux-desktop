@@ -5094,17 +5094,21 @@ index 0000000000..76dc212837
 +}
 diff --git a/apps/desktop/src/scnet-bundle.ts b/apps/desktop/src/scnet-bundle.ts
 new file mode 100644
-index 0000000000..6c32badb1f
+index 0000000000..b802c20d16
 --- /dev/null
 +++ b/apps/desktop/src/scnet-bundle.ts
-@@ -0,0 +1,18 @@
+@@ -0,0 +1,22 @@
 +/** Fixed SCNet bundle identity carried by Desktop releases. */
 +
 +/** npm package name used by the Desktop profile and runtime package set. */
 +export const SCNET_BUNDLE_PACKAGE = 'dsh-scnet'
 +
-+/** Exact published bundle version embedded in this Desktop release. */
-+export const SCNET_BUNDLE_VERSION = '0.6.13'
++/**
++ * Exact published bundle version embedded in this Desktop release.
++ * Single source of truth: packaging, diagnostics, tests and CI audits all derive from it, so a
++ * bundle upgrade edits this line only.
++ */
++export const SCNET_BUNDLE_VERSION = '0.6.18'
 +
 +/** Package spec fetched only while assembling a Desktop release. */
 +export const SCNET_BUNDLE_SPEC = `${SCNET_BUNDLE_PACKAGE}@${SCNET_BUNDLE_VERSION}`
@@ -6478,15 +6482,24 @@ index 17e16cec09..052cf01d35 100644
      vi.stubGlobal('process', { ...process, platform: 'darwin', arch: 'arm64', resourcesPath: 'desktop-test-resources' })
      const host = await readyWorkspace()
 diff --git a/apps/desktop/tests/package-target-stages.spec.ts b/apps/desktop/tests/package-target-stages.spec.ts
-index 37bd38384f..ad3a1481cb 100644
+index 37bd38384f..32d8708673 100644
 --- a/apps/desktop/tests/package-target-stages.spec.ts
 +++ b/apps/desktop/tests/package-target-stages.spec.ts
-@@ -315,6 +315,9 @@ it.each([undefined, '2'])('passes macOS pack concurrency %s only to workspace pa
+@@ -7,6 +7,7 @@ import { withMacOSNotarizationProxy } from '../scripts/macos-notarization-proxy.
+ import { packageMacOSArtifacts } from '../scripts/package-macos.ts'
+ import { withWindowsSigningStage } from '../scripts/windows-signing-stage.mjs'
+ import { prepareWindowsSignatureCacheDirectory } from '../scripts/windows-signature-cache-directory.mjs'
++import { SCNET_BUNDLE_VERSION } from '../src/scnet-bundle.ts'
+ 
+ vi.mock('../scripts/macos-notarization-proxy.ts', () => ({
+   withMacOSNotarizationProxy: vi.fn(async (_proxy: string | undefined, action: () => Promise<void>) => action()),
+@@ -315,6 +316,10 @@ it.each([undefined, '2'])('passes macOS pack concurrency %s only to workspace pa
    const calls = run.run.mock.calls
    const packs = calls.filter(call => call[0].startsWith('run release:pack'))
    expect(packs).toHaveLength(2)
++  // The bundle version comes from the lock file, so name it instead of repeating a literal.
 +  expect(calls.map(call => call[0])).toContainEqual(expect.stringMatching(
-+    /^dlx npm@12 pack dsh-scnet@0\.6\.13 --pack-destination .*packed[/\\]scnet$/u,
++    new RegExp(`^dlx npm@12 pack dsh-scnet@${SCNET_BUNDLE_VERSION.replaceAll('.', '\\.')} --pack-destination .*packed[/\\\\]scnet$`, 'u'),
 +  ))
    for (const call of packs) expect(call[2].slice(-2)).toEqual(['--concurrency', concurrency ?? '4'])
    for (const call of calls) {
@@ -6563,12 +6576,13 @@ index 5b876ab343..8e86ae8e79 100644
    expect(on).toHaveBeenCalledExactlyOnceWith(DESKTOP_IPC.windowFullscreen, expect.any(Function))
 diff --git a/apps/desktop/tests/preload-scnet-status.spec.ts b/apps/desktop/tests/preload-scnet-status.spec.ts
 new file mode 100644
-index 0000000000..949eb6db06
+index 0000000000..c5e2ee6536
 --- /dev/null
 +++ b/apps/desktop/tests/preload-scnet-status.spec.ts
-@@ -0,0 +1,103 @@
+@@ -0,0 +1,104 @@
 +// @vitest-environment jsdom
 +import { beforeEach, describe, expect, it, vi } from 'vitest'
++import { SCNET_BUNDLE_VERSION } from '../src/scnet-bundle.ts'
 +
 +const invoke = vi.fn()
 +vi.mock('electron', () => ({ ipcRenderer: { invoke } }))
@@ -6587,7 +6601,7 @@ index 0000000000..949eb6db06
 +      locale: 'zh-CN',
 +      diagnostics: {
 +        overall: 'needs-setup',
-+        bundle: { state: 'ready', detail: '0.6.13' },
++        bundle: { state: 'ready', detail: SCNET_BUNDLE_VERSION },
 +        python: { state: 'ready', detail: 'Python 3.12' },
 +        credentials: { state: 'needs-setup', detail: 'Secret Service' },
 +        backend: { state: 'ready', detail: 'openapi' },
@@ -6598,7 +6612,7 @@ index 0000000000..949eb6db06
 +    installScnetStatusSurface()
 +    await vi.waitFor(() => { expect(document.querySelector('[data-dsh-scnet-status]')).not.toBeNull() })
 +    const host = document.querySelector('[data-dsh-scnet-status]')!
-+    expect(host.shadowRoot?.querySelector('.detail')?.textContent).toContain('Bundle 0.6.13')
++    expect(host.shadowRoot?.querySelector('.detail')?.textContent).toContain(`Bundle ${SCNET_BUNDLE_VERSION}`)
 +    expect(host.shadowRoot?.querySelector('.detail')?.textContent).toContain('需要授权')
 +    expect(invoke).toHaveBeenCalledWith('dsh-desktop:scnet-status')
 +  })
@@ -6608,7 +6622,7 @@ index 0000000000..949eb6db06
 +      locale: 'en',
 +      diagnostics: {
 +        overall: 'ready',
-+        bundle: { state: 'ready', detail: '0.6.13' },
++        bundle: { state: 'ready', detail: SCNET_BUNDLE_VERSION },
 +        python: { state: 'ready', detail: 'Python 3.12' },
 +        credentials: { state: 'ready', detail: 'configured' },
 +        backend: { state: 'ready', detail: 'openapi' },
@@ -6639,7 +6653,7 @@ index 0000000000..949eb6db06
 +        locale: snapshots[0].locale,
 +        diagnostics: {
 +          overall: snapshots[0].overall,
-+          bundle: { state: 'ready', detail: '0.6.13' },
++          bundle: { state: 'ready', detail: SCNET_BUNDLE_VERSION },
 +          python: { state: 'ready', detail: 'Python 3.12' },
 +          credentials: { state: 'needs-setup', detail: 'Secret Service' },
 +          backend: { state: 'ready', detail: 'openapi' },
@@ -6650,7 +6664,7 @@ index 0000000000..949eb6db06
 +        locale: snapshots[1].locale,
 +        diagnostics: {
 +          overall: snapshots[1].overall,
-+          bundle: { state: 'ready', detail: '0.6.13' },
++          bundle: { state: 'ready', detail: SCNET_BUNDLE_VERSION },
 +          python: { state: 'ready', detail: 'Python 3.12' },
 +          credentials: { state: 'ready', detail: 'configured' },
 +          backend: { state: 'ready', detail: 'openapi' },
@@ -6889,13 +6903,14 @@ index 0000000000..158e5fb891
 +})
 diff --git a/apps/desktop/tests/scnet-diagnostics-window.spec.ts b/apps/desktop/tests/scnet-diagnostics-window.spec.ts
 new file mode 100644
-index 0000000000..cb6f9ebf33
+index 0000000000..bd61655609
 --- /dev/null
 +++ b/apps/desktop/tests/scnet-diagnostics-window.spec.ts
-@@ -0,0 +1,71 @@
+@@ -0,0 +1,72 @@
 +import { afterEach, expect, it, vi } from 'vitest'
 +import { resolveDesktopLocale } from '../src/locale.ts'
 +import { DESKTOP_IPC } from '../src/ipc.ts'
++import { SCNET_BUNDLE_VERSION } from '../src/scnet-bundle.ts'
 +
 +const fixture = await vi.hoisted(async () => {
 +  const { EventEmitter } = await import('node:events')
@@ -6947,7 +6962,7 @@ index 0000000000..cb6f9ebf33
 +  const window = await openScnetDiagnosticsWindow(resolveDesktopLocale('en'), {
 +    read: async () => ({
 +      overall: 'needs-setup',
-+      bundle: { state: 'ready', detail: '0.6.13' },
++      bundle: { state: 'ready', detail: SCNET_BUNDLE_VERSION },
 +      python: { state: 'ready', detail: '3.12.1 (python3)' },
 +      credentials: { state: 'needs-setup', detail: 'not configured' },
 +      backend: { state: 'needs-setup', detail: 'openapi' },
@@ -6966,15 +6981,16 @@ index 0000000000..cb6f9ebf33
 +})
 diff --git a/apps/desktop/tests/scnet-diagnostics.spec.ts b/apps/desktop/tests/scnet-diagnostics.spec.ts
 new file mode 100644
-index 0000000000..a2886ad8f5
+index 0000000000..7ab91eb168
 --- /dev/null
 +++ b/apps/desktop/tests/scnet-diagnostics.spec.ts
-@@ -0,0 +1,91 @@
+@@ -0,0 +1,92 @@
 +import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 +import { join } from 'node:path'
 +import { tmpdir } from 'node:os'
 +import { afterEach, describe, expect, it } from 'vitest'
 +import { readScnetDiagnostics } from '../src/scnet-diagnostics.ts'
++import { SCNET_BUNDLE_VERSION } from '../src/scnet-bundle.ts'
 +
 +const roots: string[] = []
 +afterEach(() => {
@@ -6985,7 +7001,7 @@ index 0000000000..a2886ad8f5
 +  const root = mkdtempSync(join(tmpdir(), 'dsh-scnet-diagnostics-'))
 +  roots.push(root)
 +  writeFileSync(join(root, 'package.json'), JSON.stringify({ dsh: { profile: { bundles } } }))
-+  if (disabled) writeFileSync(join(root, '.dsh-scnet.disabled'), '0.6.13\n')
++  if (disabled) writeFileSync(join(root, '.dsh-scnet.disabled'), `${SCNET_BUNDLE_VERSION}\n`)
 +  return root
 +}
 +
@@ -7009,7 +7025,7 @@ index 0000000000..a2886ad8f5
 +    })
 +    expect(result).toEqual({
 +      overall: 'ready',
-+      bundle: { state: 'ready', detail: '0.6.13' },
++      bundle: { state: 'ready', detail: SCNET_BUNDLE_VERSION },
 +      python: { state: 'ready', detail: '3.12.1 (python3)' },
 +      credentials: { state: 'ready', detail: 'configured' },
 +      backend: { state: 'ready', detail: 'openapi' },
@@ -7028,7 +7044,7 @@ index 0000000000..a2886ad8f5
 +      commandExists: () => false,
 +    })
 +    expect(result.overall).toBe('disabled')
-+    expect(result.bundle).toEqual({ state: 'disabled', detail: '0.6.13' })
++    expect(result.bundle).toEqual({ state: 'disabled', detail: SCNET_BUNDLE_VERSION })
 +    expect(result.credentials).toEqual({ state: 'needs-setup', detail: 'not configured' })
 +  })
 +
