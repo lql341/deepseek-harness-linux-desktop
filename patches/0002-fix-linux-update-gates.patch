@@ -1,20 +1,20 @@
 diff --git a/apps/desktop/README.i18n.yaml b/apps/desktop/README.i18n.yaml
-index 3dfceaccd1..428c0d514e 100644
+index 47445f0d66..8996eb8819 100644
 --- a/apps/desktop/README.i18n.yaml
 +++ b/apps/desktop/README.i18n.yaml
 @@ -15,8 +15,8 @@
    en: 127ea90553cb6af7
    zh: 7b1c5aec8558c684
  /deepseek-harness-desktop/application-overview:
--  en: 1667e3d6ffddea4a
--  zh: 4661a42b9ef4f673
-+  en: bd15a71274bdb75c
-+  zh: df3e11fa40c96768
+-  en: 37d36f8d57214336
+-  zh: ceb50c0fa866eb24
++  en: 81be0a5ea2b8ef16
++  zh: cc0aa02a6407d86b
  /deepseek-harness-desktop/terminal-command:
    en: 5f2d25a1d8472647
    zh: 2acb5c5d7d1917e2
 diff --git a/scripts/optional-bundles.spec.ts b/scripts/optional-bundles.spec.ts
-index e5c30c6c84..e7daa52026 100644
+index b237ca2717..3b944c4e5f 100644
 --- a/scripts/optional-bundles.spec.ts
 +++ b/scripts/optional-bundles.spec.ts
 @@ -56,7 +56,9 @@ function profileLayers(surface: 'web' | 'desktop'): ReturnType<typeof loadOverla

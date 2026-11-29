@@ -1,5 +1,5 @@
 diff --git a/.gitignore b/.gitignore
-index 4d52487a06..abe1a38a11 100644
+index 6255c7081b..664daad45d 100644
 --- a/.gitignore
 +++ b/.gitignore
 @@ -2,6 +2,7 @@ CLAUDE.local.md
@@ -204,10 +204,10 @@ index 0000000000..176e659ab6
 +   Linux 当发布目标，所以在 Linux 主机上跑测试**可能存在基线失败**。建议先在未打补丁的 tag 上跑一遍
 +   留基线，再对比补丁后的失败集合。
 diff --git a/apps/desktop/README.md b/apps/desktop/README.md
-index fe24b24568..e577ba7548 100644
+index 3ef2f63f2d..f86c35bd51 100644
 --- a/apps/desktop/README.md
 +++ b/apps/desktop/README.md
-@@ -41,6 +41,8 @@ Desktop binds `127.0.0.1`, the address Electron dials for the ready URL and the
+@@ -43,6 +43,8 @@ Desktop binds `127.0.0.1`, the address Electron dials for the ready URL and the
  
  The first application-menu command, **About DeepSeek Harness**, opens Electron's native About panel with the application icon, product name, and installed release version. The menu follows the Desktop shell locale. On macOS, Hide, Hide Others, Show All, and Quit use localized labels; Hide and Quit include the DeepSeek Harness product name. These commands retain their native actions and shortcuts. macOS reads the icon from its application bundle, so an unpackaged development launch displays Electron's icon; Windows receives the packaged PNG.
  
@@ -217,10 +217,10 @@ index fe24b24568..e577ba7548 100644
  
  Desktop ships one pnpm distribution at `resources/runtime/primary-runtime/dependencies/pnpm`, without the native packages of other targets. Build-time production installation, the installed `dsh` CLI, Creator and the Web Plugin Manager execute its `bin/pnpm.mjs` with Electron Node mode; package operations do not require pnpm on PATH. The private Node launcher environment applies only to package operations. Agent workspace dependencies copy the same self-contained primary-runtime payload into the Harness home and execute pnpm with its standalone Node.
 diff --git a/apps/desktop/README.zh.md b/apps/desktop/README.zh.md
-index 933e329ce1..48389b2d83 100644
+index 26b8e34ba3..49b18552cd 100644
 --- a/apps/desktop/README.zh.md
 +++ b/apps/desktop/README.zh.md
-@@ -41,6 +41,8 @@ Desktop 绑定 `127.0.0.1`，即 Electron 为就绪 URL 与 WebSocket 凭据过
+@@ -43,6 +43,8 @@ Desktop 绑定 `127.0.0.1`，即 Electron 为就绪 URL 与 WebSocket 凭据过
  
  应用菜单第一项“**关于 DeepSeek Harness**”打开 Electron 原生关于面板，展示应用图标、产品名称和当前安装的发布版本。菜单文案跟随桌面壳的语言。macOS 的隐藏、隐藏其他、显示全部和退出条目使用本地化文案，隐藏和退出条目包含 DeepSeek Harness 产品名称。这些条目保留原生动作和快捷键。macOS 从应用包读取图标，因此未打包的开发启动会显示 Electron 图标；Windows 使用随包分发的 PNG。
  
@@ -337,10 +337,10 @@ index 2973a6eacc..1fdaa9e988 100644
      readonly uninstallDisplayName: '${productName}'
      readonly include: string
 diff --git a/apps/desktop/package.json b/apps/desktop/package.json
-index 00eee14411..32623e3d0b 100644
+index 2712ca4d10..6e91e15cb0 100644
 --- a/apps/desktop/package.json
 +++ b/apps/desktop/package.json
-@@ -38,6 +38,8 @@
+@@ -39,6 +39,8 @@
      "package:win:x64": "tsx scripts/package-target.ts win-x64",
      "package:win:x64:unsigned": "tsx scripts/package-target.ts win-x64 --unsigned",
      "package:win:x64:dir": "tsx scripts/package-target.ts win-x64 --dir",
@@ -2035,7 +2035,7 @@ literal 0
 HcmV?d00001
 
 diff --git a/apps/desktop/scripts/desktop-auto-update-environment.d.mts b/apps/desktop/scripts/desktop-auto-update-environment.d.mts
-index 4d42b3dd1e..e635e9e931 100644
+index c58df5a048..1381b581d5 100644
 --- a/apps/desktop/scripts/desktop-auto-update-environment.d.mts
 +++ b/apps/desktop/scripts/desktop-auto-update-environment.d.mts
 @@ -1,11 +1,14 @@
@@ -2054,7 +2054,7 @@ index 4d42b3dd1e..e635e9e931 100644
  
  /**
   * Name the fixed installer object shared by uploading and cache refresh.
-@@ -85,6 +88,13 @@ export function resolveDesktopAutoUpdateConfig(
+@@ -92,6 +95,13 @@ export function resolveDesktopAutoUpdateConfig(
    arch: string,
  ): DesktopAutoUpdateConfig
  
@@ -2069,7 +2069,7 @@ index 4d42b3dd1e..e635e9e931 100644
   * Resolve the public updater URL and private COS destination for one upload target.
   * @param env - Upload environment.
 diff --git a/apps/desktop/scripts/desktop-auto-update-environment.mjs b/apps/desktop/scripts/desktop-auto-update-environment.mjs
-index 835beadd6d..491cde1953 100644
+index 24aaa0ea2c..3a3cd5c4e4 100644
 --- a/apps/desktop/scripts/desktop-auto-update-environment.mjs
 +++ b/apps/desktop/scripts/desktop-auto-update-environment.mjs
 @@ -16,6 +16,9 @@ export function resolveDesktopUpdateChannel(env) {
@@ -2104,7 +2104,7 @@ index 835beadd6d..491cde1953 100644
  }
  
  /**
-@@ -63,7 +67,7 @@ export function resolveDesktopAutoUpdateEnvironment(env) {
+@@ -72,7 +76,7 @@ export function resolveDesktopAutoUpdateEnvironment(env) {
   * Resolve one supported platform and architecture to its update directory.
   * @param {NodeJS.Platform} platform - Target Node.js platform.
   * @param {string} arch - Target Node.js architecture.
@@ -2113,7 +2113,7 @@ index 835beadd6d..491cde1953 100644
   */
  export function resolveDesktopAutoUpdateTarget(platform, arch) {
    const os = platform === 'darwin' ? 'mac' : platform === 'win32' ? 'win' : platform
-@@ -76,7 +80,7 @@ export function resolveDesktopAutoUpdateTarget(platform, arch) {
+@@ -85,7 +89,7 @@ export function resolveDesktopAutoUpdateTarget(platform, arch) {
  
  /**
   * Return the local completion record filename for one packaged target.
@@ -2122,7 +2122,7 @@ index 835beadd6d..491cde1953 100644
   * @returns {string} Filename stored beside electron-builder artifacts.
   */
  export function desktopBuildRecordFilename(target) {
-@@ -97,11 +101,11 @@ export function desktopUpdateMetadataFilename(version, platform, channel = 'nigh
+@@ -106,11 +110,11 @@ export function desktopUpdateMetadataFilename(version, platform, channel = 'nigh
    if (valid(version) === null) {
      throw new Error(`desktop auto-update: invalid Desktop version ${JSON.stringify(version)}`)
    }
@@ -2136,12 +2136,12 @@ index 835beadd6d..491cde1953 100644
  }
  
  /**
-@@ -148,11 +152,15 @@ function httpsOrigin(value, name) {
+@@ -157,11 +161,15 @@ function httpsOrigin(value, name) {
   * @param {NodeJS.ProcessEnv} env - Packaging or upload environment.
   * @param {NodeJS.Platform} platform - Target Node.js platform.
   * @param {string} arch - Target Node.js architecture.
-- * @returns {{ environment: 'test' | 'production', channel: 'nightly' | 'latest', target: 'mac-arm64' | 'mac-x64' | 'win-x64', origin: string, publicUrl: string, keyPrefix: string, binaryKeyPrefix: string }} Resolved updater configuration.
-+ * @returns {{ environment: 'test' | 'production', channel: 'nightly' | 'latest', target: 'mac-arm64' | 'mac-x64' | 'win-x64' | 'linux-x64', origin: string, publicUrl: string, keyPrefix: string, binaryKeyPrefix: string }} Resolved updater configuration.
+- * @returns {{ environment: 'test' | 'production', channel: 'nightly' | 'stable', target: 'mac-arm64' | 'mac-x64' | 'win-x64', origin: string, publicUrl: string, keyPrefix: string, binaryKeyPrefix: string }} Resolved updater configuration.
++ * @returns {{ environment: 'test' | 'production', channel: 'nightly' | 'stable', target: 'mac-arm64' | 'mac-x64' | 'win-x64' | 'linux-x64', origin: string, publicUrl: string, keyPrefix: string, binaryKeyPrefix: string }} Resolved updater configuration.
   * @throws {Error} When the test deployment lacks a valid HTTPS origin or a 32-character lowercase hexadecimal release ID.
   */
  export function resolveDesktopAutoUpdateConfig(env, platform, arch) {
@@ -2153,7 +2153,7 @@ index 835beadd6d..491cde1953 100644
    const environment = resolveDesktopAutoUpdateEnvironment(env)
    const target = resolveDesktopAutoUpdateTarget(platform, arch)
    const deployment = UPDATE_ENVIRONMENTS[environment]
-@@ -182,12 +190,38 @@ export function resolveDesktopAutoUpdateConfig(env, platform, arch) {
+@@ -191,12 +199,38 @@ export function resolveDesktopAutoUpdateConfig(env, platform, arch) {
    }
  }
  
@@ -2188,8 +2188,8 @@ index 835beadd6d..491cde1953 100644
   * @param {NodeJS.ProcessEnv} env - Upload environment.
   * @param {NodeJS.Platform} platform - Target Node.js platform.
   * @param {string} arch - Target Node.js architecture.
-- * @returns {{ environment: 'test' | 'production', channel: 'nightly' | 'latest', target: 'mac-arm64' | 'mac-x64' | 'win-x64', origin: string, publicUrl: string, keyPrefix: string, binaryKeyPrefix: string, bucket: string, secretIdEnvName: string, secretKeyEnvName: string }} Resolved upload configuration.
-+ * @returns {{ environment: 'test' | 'production', channel: 'nightly' | 'latest', target: 'mac-arm64' | 'mac-x64' | 'win-x64' | 'linux-x64', origin: string, publicUrl: string, keyPrefix: string, binaryKeyPrefix: string, secretIdEnvName: string, secretKeyEnvName: string }} Resolved upload configuration.
+- * @returns {{ environment: 'test' | 'production', channel: 'nightly' | 'stable', target: 'mac-arm64' | 'mac-x64' | 'win-x64', origin: string, publicUrl: string, keyPrefix: string, binaryKeyPrefix: string, bucket: string, secretIdEnvName: string, secretKeyEnvName: string }} Resolved upload configuration.
++ * @returns {{ environment: 'test' | 'production', channel: 'nightly' | 'stable', target: 'mac-arm64' | 'mac-x64' | 'win-x64' | 'linux-x64', origin: string, publicUrl: string, keyPrefix: string, binaryKeyPrefix: string, bucket: string, secretIdEnvName: string, secretKeyEnvName: string }} Resolved upload configuration.
   * @throws {Error} When the selected deployment lacks a bucket or valid updater configuration.
   */
  export function resolveDesktopUploadConfig(env, platform, arch) {
@@ -2307,12 +2307,12 @@ index ec9da721f1..76c07e5e48 100644
    options?: { unsigned?: boolean, prepareOnly?: boolean, skipNotarization?: boolean },
  ): void
 diff --git a/apps/desktop/scripts/desktop-package-environment.mjs b/apps/desktop/scripts/desktop-package-environment.mjs
-index 27a7f92c7f..76420d5c2e 100644
+index 83e9dbbc0f..3f38f0a7ae 100644
 --- a/apps/desktop/scripts/desktop-package-environment.mjs
 +++ b/apps/desktop/scripts/desktop-package-environment.mjs
-@@ -5,7 +5,7 @@ import { dirname, isAbsolute, join, resolve } from 'node:path'
+@@ -5,7 +5,7 @@ import { dirname, isAbsolute, join } from 'node:path'
  import { fileURLToPath } from 'node:url'
- import { parseEnv } from 'node:util'
+ import { readDesktopPackageSettings as readSettings } from './desktop-file-settings.mjs'
  import { resolveDesktopAppId, resolveMacOSNotarizationEnvironment, resolveMacOSSigningEnvironment, resolveNpmRegistry } from './desktop-release-environment.mjs'
 -import { resolveDesktopAutoUpdateConfig } from './desktop-auto-update-environment.mjs'
 +import { resolveDesktopAutoUpdateConfig, resolveDesktopPackagingUpdateConfig } from './desktop-auto-update-environment.mjs'
@@ -2326,10 +2326,10 @@ index 27a7f92c7f..76420d5c2e 100644
 -const AMBIENT_RELEASE_SETTING = /^(?:DSH_DESKTOP_(?:APP_ID|AUTO_UPDATE_ENV|MANDATORY_UPDATE_.*|WINDOWS_.*|MACOS_.*)|APPLE_.*|(?:WIN_)?CSC_.*|DOWNLOAD_(?:TEST|PROD)_.*)$/iu
 +const LINUX_SETTING = /^DSH_DESKTOP_LINUX_UPDATE_ORIGIN$/u
 +const AMBIENT_RELEASE_SETTING = /^(?:DSH_DESKTOP_(?:APP_ID|AUTO_UPDATE_ENV|MANDATORY_UPDATE_.*|WINDOWS_.*|MACOS_.*|LINUX_.*)|APPLE_.*|(?:WIN_)?CSC_.*|DOWNLOAD_(?:TEST|PROD)_.*)$/iu
- const FILE_SETTINGS = ['DSH_DESKTOP_WINDOWS_CER_FILE', 'DSH_DESKTOP_WINDOWS_SIGNTOOL', 'APPLE_API_KEY', 'APPLE_KEYCHAIN', 'CSC_LINK']
  
  /**
-@@ -40,7 +41,7 @@ export function localMacOSPackageEnvironment(environment = process.env) {
+  * Select local macOS test defaults without reading dotenv files or inheriting release settings.
+@@ -39,7 +40,7 @@ export function localMacOSPackageEnvironment(environment = process.env) {
   * Any defined Mac ZIP override rejects Windows, including an empty value; nonempty Windows overrides reject macOS.
   * PACKAGE_TEST_RELEASE_ID overrides the test preset only; blank retains its configured ID.
   * PACKAGE_WINDOWS_COMPRESSION_LEVEL selects 3 or 7 for Windows workflow builds; blank retains the file setting.
@@ -2338,7 +2338,7 @@ index 27a7f92c7f..76420d5c2e 100644
   * @param {NodeJS.ProcessEnv} environment Parent environment, retained only for unrelated build tools.
   * @param {string} appRoot Desktop application directory; relative credential paths resolve here.
   * @param {{ unsigned?: boolean, prepareOnly?: boolean }} options Unsigned presets and Windows preparation-only presets never read signing credentials.
-@@ -59,23 +60,24 @@ export function loadDesktopPackageEnvironment(platform, environment = process.en
+@@ -58,23 +59,24 @@ export function loadDesktopPackageEnvironment(platform, environment = process.en
      if (!['3', '7'].includes(zipCompression)) throw new Error('desktop package: workflow ZIP compression must be 3 or 7')
    }
    const preset = environment.DSH_PACKAGING_PRESET
@@ -2366,7 +2366,7 @@ index 27a7f92c7f..76420d5c2e 100644
        const filename = platform === 'win32' ? 'windows-signing.env' : 'macos-signing.env'
        Object.assign(settings, readSettings(join(dirname(dirname(path)), 'secrets', filename),
          name => platform === 'win32'
-@@ -148,7 +150,7 @@ function requireReadableFile(environment, name) {
+@@ -113,7 +115,7 @@ function requireReadableFile(environment, name) {
  /**
   * Validate the packaging mode before preparation without invoking a token or Apple's services.
   * @param {NodeJS.ProcessEnv} environment Selected local defaults or file-owned release settings.
@@ -2375,7 +2375,7 @@ index 27a7f92c7f..76420d5c2e 100644
   * @param {{ unsigned?: boolean, prepareOnly?: boolean, skipNotarization?: boolean }} options Explicit packaging mode.
   * @returns {void}
   */
-@@ -156,9 +158,13 @@ export function validateDesktopPackageEnvironment(environment, target, options =
+@@ -121,9 +123,13 @@ export function validateDesktopPackageEnvironment(environment, target, options =
    resolveDesktopTargetBuildPaths(environment, target.platform, target.arch)
    resolveDesktopAppId(environment)
    resolveNpmRegistry(environment)
@@ -2413,11 +2413,11 @@ index 591147578b..bbf487700c 100644
    const name = deployment === 'test' ? 'DSH_DESKTOP_MANDATORY_UPDATE_TEST_ORIGIN' : 'DSH_DESKTOP_MANDATORY_UPDATE_PROD_ORIGIN'
    const selected = origin(environment[name], name)
 diff --git a/apps/desktop/scripts/desktop-release-store.ts b/apps/desktop/scripts/desktop-release-store.ts
-index c080272e1d..83ec26c4b9 100644
+index eb9d5457ff..377986091a 100644
 --- a/apps/desktop/scripts/desktop-release-store.ts
 +++ b/apps/desktop/scripts/desktop-release-store.ts
 @@ -17,7 +17,7 @@ const sourceSchema = z.strictObject({
-   channel: z.enum(['nightly', 'latest']),
+   channel: z.enum(['nightly', 'stable']),
    runnerName: z.string().min(1),
    // Storage accepts every Desktop target; CI routing separately limits currently provisioned platforms.
 -  target: z.enum(['mac-arm64', 'mac-x64', 'win-x64']),
@@ -2448,7 +2448,7 @@ index ff855cfd09..08c8dc1fca 100644
  ): Promise<void> {
    const failures = await probeDesktopToolchain(platform, environment)
 diff --git a/apps/desktop/scripts/desktop-upload-plan.ts b/apps/desktop/scripts/desktop-upload-plan.ts
-index 1461444fc6..784dfc964d 100644
+index 39ff954bf5..b08a4a5777 100644
 --- a/apps/desktop/scripts/desktop-upload-plan.ts
 +++ b/apps/desktop/scripts/desktop-upload-plan.ts
 @@ -21,6 +21,7 @@ const TARGETS = {
@@ -2459,7 +2459,7 @@ index 1461444fc6..784dfc964d 100644
  } as const satisfies Record<DesktopPackageTargetName, {
    readonly platform: NodeJS.Platform
    readonly arch: string
-@@ -239,7 +240,7 @@ export async function createDesktopUploadPlan(
+@@ -242,7 +243,7 @@ export async function createDesktopUploadPlan(
    }
  
    const base = `deepseek-harness-${buildVersion}-${target.os}-${target.arch}`
@@ -2468,7 +2468,7 @@ index 1461444fc6..784dfc964d 100644
    const updaterInfo = updateFileInfo(metadata.files[0], `${metadataFilename}.files[0]`, `${base}.${updaterExtension}`)
    const updaterPath = await verifyChecksummedArtifact(artifactsRoot, updaterInfo)
    const artifacts: DesktopUploadArtifact[] = []
-@@ -256,7 +257,7 @@ export async function createDesktopUploadPlan(
+@@ -259,7 +260,7 @@ export async function createDesktopUploadPlan(
        uploadArtifact(blockmapPath, binaryPrefix, 'application/octet-stream'),
      )
    }
@@ -2477,7 +2477,7 @@ index 1461444fc6..784dfc964d 100644
      const blockmapPath = await requireArtifact(artifactsRoot, `${base}.exe.blockmap`)
      installerArtifact = uploadArtifact(
        updaterPath,
-@@ -266,6 +267,11 @@ export async function createDesktopUploadPlan(
+@@ -269,6 +270,11 @@ export async function createDesktopUploadPlan(
      artifacts.push(installerArtifact)
      artifacts.push(uploadArtifact(blockmapPath, binaryPrefix, 'application/octet-stream'))
    }
@@ -2490,7 +2490,7 @@ index 1461444fc6..784dfc964d 100644
    const payloadUrl = `${update.origin}/${binaryPrefix}/${updaterInfo.filename}`
    const published = {
 diff --git a/apps/desktop/scripts/electron-builder-config.mjs b/apps/desktop/scripts/electron-builder-config.mjs
-index cf0c19e895..3059700a9e 100644
+index d5522e3da9..8b17e6e6de 100644
 --- a/apps/desktop/scripts/electron-builder-config.mjs
 +++ b/apps/desktop/scripts/electron-builder-config.mjs
 @@ -20,7 +20,7 @@ import {
@@ -2513,21 +2513,24 @@ index cf0c19e895..3059700a9e 100644
    if (resolvedPlatform === 'win32') installWindowsDirectoryInstaller()
    const macOSSigning = packagesMacOS && !unsigned ? resolveMacOSSigningEnvironment(env) : undefined
    if (packagesMacOS && !unsigned && !skipNotarization) resolveMacOSNotarizationEnvironment(env)
-@@ -76,7 +78,12 @@ export function createElectronBuilderConfig(
+@@ -76,10 +78,15 @@ export function createElectronBuilderConfig(
    let dshDestination
    let windowsCode = []
    const unpack = ['**/*.{node,dylib,dll,so,exe}', '**/*.so.*', '**/spawn-helper', '**/@vscode/ripgrep-*/bin/rg',
--    `**/node_modules/@deepseek-ai/libreoffice-kit-${resolvedPlatform}-${resolvedArch}/**/*`]
 +    // A native Worker thread needs a physical file; Electron's ASAR fs hooks do not load it.
 +    'lib/operation-report-worker.js',
 +    // External Python cannot open Electron's virtual ASAR paths, including adjacent imports.
 +    ...packagesLinux ? ['**/node_modules/dsh-scnet/**/*'] : [],
-+    `**/node_modules/@deepseek-ai/libreoffice-kit-${resolvedPlatform}-${resolvedArch}/**/*`,
+     `**/node_modules/@deepseek-ai/libreoffice-kit-${resolvedPlatform}-${resolvedArch}/**/*`,
+     // LaunchServices opens the Computer Use helper as an application, so every file of its bundles stays on disk.
+     // Both architectures ship: they form one notarized payload whose manifest staging verifies as a whole.
+-    '**/node_modules/@deepseek-ai/dsh-experimental-cua-macos/native/bin/**/*']
++    '**/node_modules/@deepseek-ai/dsh-experimental-cua-macos/native/bin/**/*',
 +    ...packagesLinux ? ['**/node_modules/@deepseek-ai/node-addon-system-linux-*/bin/landlock-run'] : []]
    const windowsSigner = packagesWindows && !unsigned
      ? createWindowsTokenSigner({
          certificateFile: env.DSH_DESKTOP_WINDOWS_CER_FILE,
-@@ -96,7 +103,7 @@ export function createElectronBuilderConfig(
+@@ -99,7 +106,7 @@ export function createElectronBuilderConfig(
    if (windowsSigner !== undefined) {
      installWindowsNsisBootstrapSigner({ sign: windowsSigner })
    }
@@ -2536,7 +2539,7 @@ index cf0c19e895..3059700a9e 100644
    if (preparedRuntime !== undefined) buildPaths.dsh = preparedRuntime
    // electron-builder merges extraMetadata into the packaged manifest, so a build version here reaches
    // the artifact names, the update feed, and the installed app.getVersion() the updater compares against.
-@@ -110,7 +117,11 @@ export function createElectronBuilderConfig(
+@@ -112,7 +119,11 @@ export function createElectronBuilderConfig(
      extraMetadata: {
        dshDesktopAppId: appId,
        dshDesktopUpdateChannel: update?.channel ?? 'nightly',
@@ -2548,7 +2551,7 @@ index cf0c19e895..3059700a9e 100644
        ...buildVersion === productVersion ? {} : { version: buildVersion },
        ...packaged === undefined ? {} : { dshBuildCommit: packaged.commit, dshBuildDirty: packaged.dirty },
      },
-@@ -146,6 +157,7 @@ export function createElectronBuilderConfig(
+@@ -148,6 +159,7 @@ export function createElectronBuilderConfig(
        'lib/preload-platform-account.cjs',
        'lib/preload-update-dialog.cjs',
        'lib/preload-welcome.cjs',
@@ -2556,7 +2559,7 @@ index cf0c19e895..3059700a9e 100644
        'renderer/**/*',
        'package.json',
        '!node_modules/**/*.{js,cjs,mjs,ts,cts,mts,css}.map',
-@@ -158,8 +170,9 @@ export function createElectronBuilderConfig(
+@@ -160,8 +172,9 @@ export function createElectronBuilderConfig(
      extraResources: [
        { from: buildPaths.runtime, to: 'runtime' },
        { from: fileURLToPath(new URL('../resources/icon-windows.png', import.meta.url)), to: 'icon.png' },
@@ -2567,7 +2570,7 @@ index cf0c19e895..3059700a9e 100644
      ],
      mac: {
        icon: fileURLToPath(new URL('../resources/icon-macos.png', import.meta.url)),
-@@ -253,8 +266,33 @@ export function createElectronBuilderConfig(
+@@ -255,8 +268,33 @@ export function createElectronBuilderConfig(
        target: ['nsis'],
      },
      linux: {
@@ -2919,12 +2922,22 @@ index 4e33853272..03848ff362 100644
      encoding: 'utf8', env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
    }).trim()
 diff --git a/apps/desktop/scripts/retain-desktop-ci.ts b/apps/desktop/scripts/retain-desktop-ci.ts
-index 69bade9712..305a3952c6 100644
+index e672274992..7b296ce6d3 100644
 --- a/apps/desktop/scripts/retain-desktop-ci.ts
 +++ b/apps/desktop/scripts/retain-desktop-ci.ts
-@@ -35,15 +35,17 @@ export function desktopReleasesRoot(env: NodeJS.ProcessEnv): string {
- export async function retainDesktopCi(env: NodeJS.ProcessEnv, appRoot = resolve(import.meta.dirname, '..')): Promise<string> {
+@@ -34,6 +34,9 @@ export function desktopReleasesRoot(env: NodeJS.ProcessEnv): string {
+  */
+ export function resolveDesktopRetentionRunner(env: NodeJS.ProcessEnv): string {
    const target = resolveDesktopBuildTarget(env)
++  // Upstream packaging routes cover macOS and Windows only; the Linux line publishes through its
++  // own workflow, so retention never runs for linux-x64 and its schema stays unchanged.
++  if (target === 'linux-x64') throw new Error('desktop retention: linux-x64 has no upstream publishing route')
+   const routes = desktopPublishRunnersSchema.parse(JSON.parse(required(env, 'DESKTOP_PUBLISH_RUNNERS')))
+   const route = routes[required(env, 'RUNNER_NAME')]
+   if (!route || !route.target.includes(target)
+@@ -53,15 +56,17 @@ export async function retainDesktopCi(env: NodeJS.ProcessEnv, appRoot = resolve(
+   const target = resolveDesktopBuildTarget(env)
+   const runnerLabel = resolveDesktopRetentionRunner(env)
    const windows = target === 'win-x64'
 -  const platform = windows ? 'win32' : 'darwin'
 +  const linux = target === 'linux-x64'
@@ -2944,7 +2957,7 @@ index 69bade9712..305a3952c6 100644
    const version = validateDesktopBuildVersion(required(env, 'PACKAGE_VERSION'), product.version)
    const source: DesktopRetainedSource = {
      repository: required(env, 'GITHUB_REPOSITORY'), runId: required(env, 'GITHUB_RUN_ID'),
-@@ -61,7 +63,9 @@ export async function retainDesktopCi(env: NodeJS.ProcessEnv, appRoot = resolve(
+@@ -79,7 +84,9 @@ export async function retainDesktopCi(env: NodeJS.ProcessEnv, appRoot = resolve(
      ? join(paths.root, mode) : join(appRoot, '.desktop-build', 'targets', target, mode)
    const base = `deepseek-harness-${version}-${windows ? 'win-x64' : target}`
    const debugSuffix = qualification === 'unnotarized' ? '-unnotarized' : qualification === 'unsigned' ? '-unsigned' : ''
@@ -3411,10 +3424,10 @@ index 0000000000..e3efdfeee3
 +  return parseReleases(value, environment).map(({ version, tag, url }) => ({ version, tag, url }))
 +}
 diff --git a/apps/desktop/src/ipc.ts b/apps/desktop/src/ipc.ts
-index a3c5f5d935..930a5de1ec 100644
+index 83ebe7415a..09e0a72f2f 100644
 --- a/apps/desktop/src/ipc.ts
 +++ b/apps/desktop/src/ipc.ts
-@@ -35,10 +35,20 @@ export const DESKTOP_IPC = {
+@@ -40,10 +40,20 @@ export const DESKTOP_IPC = {
    updatesStatus: 'dsh-desktop:updates-status',
    updatesOpen: 'dsh-desktop:updates-open',
    updatesPresentation: 'dsh-desktop:updates-presentation',
@@ -3435,7 +3448,7 @@ index a3c5f5d935..930a5de1ec 100644
  } as const
  
  /** Desktop release update state rendered by desktop-owned UI. */
-@@ -72,11 +82,34 @@ export type DesktopUpdateFailureKind =
+@@ -83,12 +93,35 @@ export type DesktopUpdateFailureKind =
  /** Semantic status content; actions open main-process confirmation dialogs only. */
  export interface DesktopUpdatePresentation {
    readonly phase: DesktopUpdateState['phase']
@@ -3443,6 +3456,7 @@ index a3c5f5d935..930a5de1ec 100644
    readonly version?: string
    readonly percent?: number
    readonly failure?: DesktopUpdateFailureKind
+   readonly configurationError?: DesktopChannelState['error']
  }
  
 +export type HarnessUpdatePhase = 'idle' | 'checking' | 'current' | 'available' | 'required' | 'installing' | 'installed' | 'error'
@@ -3470,7 +3484,7 @@ index a3c5f5d935..930a5de1ec 100644
  /** Product documents cannot supply update versions, package URLs, or installation authorization. */
  export interface DshDesktopProductApi {
    readonly fileActions: DesktopFileActions
-@@ -95,6 +128,16 @@ export interface DshDesktopProductApi {
+@@ -108,6 +141,16 @@ export interface DshDesktopProductApi {
      open(): Promise<void>
      subscribe(listener: (state: DesktopUpdatePresentation) => void): () => void
    }
@@ -3488,18 +3502,18 @@ index a3c5f5d935..930a5de1ec 100644
  
  /** Scheme of Desktop-owned application documents. */
 diff --git a/apps/desktop/src/locale.ts b/apps/desktop/src/locale.ts
-index f5d30b82ba..42f0700272 100644
+index 3e2db64e24..e69a27bdd1 100644
 --- a/apps/desktop/src/locale.ts
 +++ b/apps/desktop/src/locale.ts
-@@ -39,6 +39,7 @@ export const en = {
-   showAllApplications: 'Show All',
+@@ -41,6 +41,7 @@ export const en = {
+   speechMenu: 'Speech',
    quitApplication: 'Quit DeepSeek Harness',
    openApplication: 'Open DeepSeek Harness',
 +  showWindowMenu: 'Show Window',
    quit: 'Quit',
    cancel: 'Cancel',
    quitTitle: 'Quit DeepSeek Harness?',
-@@ -103,6 +104,35 @@ export const en = {
+@@ -105,6 +106,35 @@ export const en = {
    welcomeKeyFailed: 'Could not save the API key. Please try again.',
    welcomeContinueFailed: 'Could not open the workspace. Please try again.',
    checkUpdatesMenu: 'Check for Updates…',
@@ -3535,7 +3549,7 @@ index f5d30b82ba..42f0700272 100644
    reloadPageMenu: 'Reload Page',
    toggleDevToolsMenu: 'Developer tools',
    restartAppHostMenu: 'Restart App and Host',
-@@ -140,6 +170,8 @@ export const en = {
+@@ -155,6 +185,8 @@ export const en = {
    updateTitle: 'DeepSeek Harness Update',
    updateAvailable: 'New version available: {version}',
    updateDetail: 'Once the download is complete, you can install the update and restart the app.',
@@ -3544,15 +3558,15 @@ index f5d30b82ba..42f0700272 100644
    installAndRestart: 'Install and Restart',
    later: 'Later',
    updateFailedTitle: 'Update Failed',
-@@ -219,6 +251,7 @@ export const zh = {
-   showAllApplications: '显示全部',
+@@ -236,6 +268,7 @@ export const zh = {
+   speechMenu: '语音',
    quitApplication: '退出 DeepSeek Harness',
    openApplication: '打开 DeepSeek Harness',
 +  showWindowMenu: '显示窗口',
    quit: '退出',
    cancel: '取消',
    quitTitle: '退出 DeepSeek Harness？',
-@@ -283,6 +316,35 @@ export const zh = {
+@@ -300,6 +333,35 @@ export const zh = {
    welcomeKeyFailed: '无法保存 API 密钥，请重试。',
    welcomeContinueFailed: '无法打开工作区，请重试。',
    checkUpdatesMenu: '检查更新…',
@@ -3588,7 +3602,7 @@ index f5d30b82ba..42f0700272 100644
    reloadPageMenu: '刷新页面',
    toggleDevToolsMenu: '开发者工具',
    restartAppHostMenu: '重启应用与 Host',
-@@ -320,6 +382,8 @@ export const zh = {
+@@ -350,6 +412,8 @@ export const zh = {
    updateTitle: 'DeepSeek Harness 更新',
    updateAvailable: '发现新版本 {version}',
    updateDetail: '下载完成后，可安装并重启应用。',
@@ -3597,15 +3611,15 @@ index f5d30b82ba..42f0700272 100644
    installAndRestart: '安装并重启',
    later: '稍后',
    updateFailedTitle: '更新失败',
-@@ -397,6 +461,7 @@ export const ja = {
-   showAllApplications: 'すべて表示',
+@@ -429,6 +493,7 @@ export const ja = {
+   speechMenu: 'スピーチ',
    quitApplication: 'DeepSeek Harness を終了',
    openApplication: 'DeepSeek Harness を開く',
 +  showWindowMenu: 'ウィンドウを表示',
    quit: '終了',
    cancel: 'キャンセル',
    quitTitle: 'DeepSeek Harness を終了しますか？',
-@@ -461,6 +526,35 @@ export const ja = {
+@@ -493,6 +558,35 @@ export const ja = {
    welcomeKeyFailed: 'APIキーを保存できませんでした。もう一度お試しください。',
    welcomeContinueFailed: 'ワークスペースを開けませんでした。もう一度お試しください。',
    checkUpdatesMenu: 'アップデートを確認…',
@@ -3641,7 +3655,7 @@ index f5d30b82ba..42f0700272 100644
    reloadPageMenu: 'ページを再読み込み',
    toggleDevToolsMenu: '開発者ツール',
    restartAppHostMenu: 'アプリとホストを再起動',
-@@ -498,6 +592,8 @@ export const ja = {
+@@ -543,6 +637,8 @@ export const ja = {
    updateTitle: 'DeepSeek Harness アップデート',
    updateAvailable: '新しいバージョンがあります: {version}',
    updateDetail: 'ダウンロードが完了したら、アップデートをインストールしてアプリを再起動できます。',
@@ -3650,15 +3664,15 @@ index f5d30b82ba..42f0700272 100644
    installAndRestart: 'インストールして再起動',
    later: '後で',
    updateFailedTitle: 'アップデートに失敗しました',
-@@ -575,6 +671,7 @@ export const es = {
-   showAllApplications: 'Mostrar todo',
+@@ -622,6 +718,7 @@ export const es = {
+   speechMenu: 'Voz',
    quitApplication: 'Salir de DeepSeek Harness',
    openApplication: 'Abrir DeepSeek Harness',
 +  showWindowMenu: 'Mostrar ventana',
    quit: 'Salir',
    cancel: 'Cancelar',
    quitTitle: '¿Salir de DeepSeek Harness?',
-@@ -639,6 +736,35 @@ export const es = {
+@@ -686,6 +783,35 @@ export const es = {
    welcomeKeyFailed: 'No se pudo guardar la clave API. Por favor inténtalo de nuevo.',
    welcomeContinueFailed: 'No se pudo abrir el espacio de trabajo. Por favor inténtalo de nuevo.',
    checkUpdatesMenu: 'Buscar actualizaciones...',
@@ -3694,7 +3708,7 @@ index f5d30b82ba..42f0700272 100644
    reloadPageMenu: 'Recargar página',
    toggleDevToolsMenu: 'Herramientas de desarrollo',
    restartAppHostMenu: 'Reiniciar la aplicación y el host',
-@@ -676,6 +802,8 @@ export const es = {
+@@ -736,6 +862,8 @@ export const es = {
    updateTitle: 'Actualización DeepSeek Harness',
    updateAvailable: 'Nueva versión disponible: {version}',
    updateDetail: 'Una vez que se completa la descarga, puede instalar la actualización y reiniciar la aplicación.',
@@ -3703,15 +3717,15 @@ index f5d30b82ba..42f0700272 100644
    installAndRestart: 'Instalar y reiniciar',
    later: 'Más tarde',
    updateFailedTitle: 'Actualización fallida',
-@@ -753,6 +881,7 @@ export const fr = {
-   showAllApplications: 'Afficher tout',
+@@ -815,6 +943,7 @@ export const fr = {
+   speechMenu: 'Parole',
    quitApplication: 'Quitter DeepSeek Harness',
    openApplication: 'Ouvrir DeepSeek Harness',
 +  showWindowMenu: 'Afficher la fenêtre',
    quit: 'Quitter',
    cancel: 'Annuler',
    quitTitle: 'Quitter DeepSeek Harness ?',
-@@ -817,6 +946,35 @@ export const fr = {
+@@ -879,6 +1008,35 @@ export const fr = {
    welcomeKeyFailed: "Impossible d'enregistrer la clé API. Veuillez réessayer.",
    welcomeContinueFailed: "Impossible d'ouvrir l'espace de travail. Veuillez réessayer.",
    checkUpdatesMenu: 'Vérifiez les mises à jour…',
@@ -3747,7 +3761,7 @@ index f5d30b82ba..42f0700272 100644
    reloadPageMenu: 'Recharger la page',
    toggleDevToolsMenu: 'Outils de développement',
    restartAppHostMenu: "Redémarrez l'application et l'hôte",
-@@ -854,6 +1012,8 @@ export const fr = {
+@@ -929,6 +1087,8 @@ export const fr = {
    updateTitle: 'Mise à jour DeepSeek Harness',
    updateAvailable: 'Nouvelle version disponible : {version}',
    updateDetail: "Une fois le téléchargement terminé, vous pouvez installer la mise à jour et redémarrer l'application.",
@@ -3756,15 +3770,15 @@ index f5d30b82ba..42f0700272 100644
    installAndRestart: 'Installer et redémarrer',
    later: 'Plus tard',
    updateFailedTitle: 'Échec de la mise à jour',
-@@ -931,6 +1091,7 @@ export const de = {
-   showAllApplications: 'Alle einblenden',
+@@ -1008,6 +1168,7 @@ export const de = {
+   speechMenu: 'Sprachausgabe',
    quitApplication: 'DeepSeek Harness beenden',
    openApplication: 'DeepSeek Harness öffnen',
 +  showWindowMenu: 'Fenster anzeigen',
    quit: 'Beenden',
    cancel: 'Abbrechen',
    quitTitle: 'DeepSeek Harness beenden?',
-@@ -995,6 +1156,35 @@ export const de = {
+@@ -1072,6 +1233,35 @@ export const de = {
    welcomeKeyFailed: 'Der API-Schlüssel konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.',
    welcomeContinueFailed: 'Der Arbeitsbereich konnte nicht geöffnet werden. Bitte versuchen Sie es erneut.',
    checkUpdatesMenu: 'Nach Updates suchen…',
@@ -3800,7 +3814,7 @@ index f5d30b82ba..42f0700272 100644
    reloadPageMenu: 'Seite neu laden',
    toggleDevToolsMenu: 'Entwicklertools',
    restartAppHostMenu: 'Anwendung und Host neu starten',
-@@ -1032,6 +1222,8 @@ export const de = {
+@@ -1122,6 +1312,8 @@ export const de = {
    updateTitle: 'DeepSeek Harness-Update',
    updateAvailable: 'Neue Version verfügbar: {version}',
    updateDetail: 'Sobald der Download abgeschlossen ist, können Sie das Update installieren und die App neu starten.',
@@ -3809,15 +3823,15 @@ index f5d30b82ba..42f0700272 100644
    installAndRestart: 'Installieren und neu starten',
    later: 'Später',
    updateFailedTitle: 'Aktualisierung fehlgeschlagen',
-@@ -1109,6 +1301,7 @@ export const ru = {
-   showAllApplications: 'Показать все',
+@@ -1201,6 +1393,7 @@ export const ru = {
+   speechMenu: 'Речь',
    quitApplication: 'Выйти из DeepSeek Harness',
    openApplication: 'Открыть DeepSeek Harness',
 +  showWindowMenu: 'Показать окно',
    quit: 'Выйти',
    cancel: 'Отмена',
    quitTitle: 'Выйти из DeepSeek Harness?',
-@@ -1173,6 +1366,35 @@ export const ru = {
+@@ -1265,6 +1458,35 @@ export const ru = {
    welcomeKeyFailed: 'Не удалось сохранить ключ API. Пожалуйста, попробуйте еще раз.',
    welcomeContinueFailed: 'Не удалось открыть рабочую область. Пожалуйста, попробуйте еще раз.',
    checkUpdatesMenu: 'Проверить наличие обновлений…',
@@ -3853,7 +3867,7 @@ index f5d30b82ba..42f0700272 100644
    reloadPageMenu: 'Обновить страницу',
    toggleDevToolsMenu: 'Инструменты разработчика',
    restartAppHostMenu: 'Перезапустите приложение и хост.',
-@@ -1210,6 +1432,8 @@ export const ru = {
+@@ -1315,6 +1537,8 @@ export const ru = {
    updateTitle: 'DeepSeek Harness Обновление',
    updateAvailable: 'Доступна новая версия: {version}.',
    updateDetail: 'После завершения загрузки вы можете установить обновление и перезапустить приложение.',
@@ -3862,15 +3876,15 @@ index f5d30b82ba..42f0700272 100644
    installAndRestart: 'Установить и перезапустить',
    later: 'Позже',
    updateFailedTitle: 'Обновление не выполнено',
-@@ -1287,6 +1511,7 @@ export const pt = {
-   showAllApplications: 'Mostrar tudo',
+@@ -1394,6 +1618,7 @@ export const pt = {
+   speechMenu: 'Fala',
    quitApplication: 'Sair de DeepSeek Harness',
    openApplication: 'Abra DeepSeek Harness',
 +  showWindowMenu: 'Mostrar janela',
    quit: 'Sair',
    cancel: 'Cancelar',
    quitTitle: 'Sair de DeepSeek Harness?',
-@@ -1351,6 +1576,35 @@ export const pt = {
+@@ -1458,6 +1683,35 @@ export const pt = {
    welcomeKeyFailed: 'Não foi possível salvar a chave API. Por favor, tente novamente.',
    welcomeContinueFailed: 'Não foi possível abrir o espaço de trabalho. Por favor, tente novamente.',
    checkUpdatesMenu: 'Verifique se há atualizações…',
@@ -3906,7 +3920,7 @@ index f5d30b82ba..42f0700272 100644
    reloadPageMenu: 'Recarregar página',
    toggleDevToolsMenu: 'Ferramentas do desenvolvedor',
    restartAppHostMenu: 'Reinicie o aplicativo e o host',
-@@ -1388,6 +1642,8 @@ export const pt = {
+@@ -1508,6 +1762,8 @@ export const pt = {
    updateTitle: 'DeepSeek Harness Atualização',
    updateAvailable: 'Nova versão disponível: {version}',
    updateDetail: 'Assim que o download for concluído, você pode instalar a atualização e reiniciar o aplicativo.',
@@ -3916,26 +3930,27 @@ index f5d30b82ba..42f0700272 100644
    later: 'Mais tarde',
    updateFailedTitle: 'Falha na atualização',
 diff --git a/apps/desktop/src/main.ts b/apps/desktop/src/main.ts
-index d8d0e30c4c..814b17f5ed 100644
+index 8f9cd823a5..19db466a4e 100644
 --- a/apps/desktop/src/main.ts
 +++ b/apps/desktop/src/main.ts
-@@ -1,6 +1,6 @@
- import { installFileActions } from './file-actions.ts'
+@@ -6,7 +6,7 @@ import type { DesktopChannelState, DesktopChannelChangeResult } from '@deepseek-
+ import { DesktopUpdateSettings } from './update-settings.ts'
+ import { isDesktopUpdateChannel } from './settings-file.ts'
  import type { ProductEventMap, ProductEvent } from '@deepseek-ai/dsh-client-product-analytics/types'
 -import { WINDOWS_TITLEBAR_HEIGHT } from './windows-layout.ts'
 +import { usesTitleBarOverlay, WINDOWS_TITLEBAR_HEIGHT } from './windows-layout.ts'
- /** Electron shell: desktop project ownership, custom protocol, windows, and lifecycle. */
- 
  import { access, readFile, writeFile } from 'node:fs/promises'
-@@ -16,6 +16,7 @@ import {
+ import { join } from 'node:path'
+ import { fileURLToPath } from 'node:url'
+@@ -20,6 +20,7 @@ import {
    powerMonitor,
    nativeImage,
    nativeTheme,
 +  Notification,
-   net,
    protocol,
    session,
-@@ -67,6 +68,10 @@ import { DesktopUpdateOverlays } from './update-overlay.ts'
+   shell,
+@@ -71,6 +72,10 @@ import { DesktopUpdateOverlays } from './update-overlay.ts'
  import { DesktopQuitConfirmation } from './quit-confirmation.ts'
  import { DesktopTray } from './tray.ts'
  import { DesktopBackgroundNotice } from './background-notice.ts'
@@ -3946,16 +3961,16 @@ index d8d0e30c4c..814b17f5ed 100644
  
  let focusPrimaryWindow = (): void => {}
  let stopForRecovery = async (): Promise<void> => { await stopOperationReports() }
-@@ -263,7 +268,7 @@ function createWindow(preload: string, show = false, primary = false): BrowserWi
+@@ -268,7 +273,7 @@ function createWindow(preload: string, show = false, primary = false): BrowserWi
      minWidth: 520,
      minHeight: 600,
      show,
 -    ...(process.platform === 'win32' && primary ? {
 +    ...(usesTitleBarOverlay(process.platform, process.env) && primary ? {
+       backgroundColor: chromeFallbackFill(),
        titleBarStyle: 'hidden' as const,
        titleBarOverlay: { height: WINDOWS_TITLEBAR_HEIGHT, color: chromeFallbackFill(),
-         symbolColor: nativeTheme.shouldUseDarkColors ? '#f9fafb' : '#0f1115' },
-@@ -293,7 +298,7 @@ function createWindow(preload: string, show = false, primary = false): BrowserWi
+@@ -299,7 +304,7 @@ function createWindow(preload: string, show = false, primary = false): BrowserWi
      if (['http:', 'https:'].includes(new URL(url).protocol)) void shell.openExternal(url)
      return { action: 'deny' }
    })
@@ -3964,7 +3979,7 @@ index d8d0e30c4c..814b17f5ed 100644
      // Fullscreen hides native window controls; overlays drop their caption clearance.
      const sendFullscreen = (): void => {
        if (!window.isDestroyed()) window.webContents.send(DESKTOP_IPC.windowFullscreen, window.isFullScreen())
-@@ -371,6 +376,18 @@ async function main(): Promise<void> {
+@@ -384,6 +389,18 @@ async function main(): Promise<void> {
    const journalDirectory = process.env.DSH_DESKTOP_UPDATE_JOURNAL_DIR
    const updateJournal = journalDirectory === undefined ? undefined : new DesktopUpdateJournal(journalDirectory, app.getVersion())
    const resources = runtimeResources()
@@ -3983,25 +3998,19 @@ index d8d0e30c4c..814b17f5ed 100644
    const paths = resolveDesktopPaths()
    const development = !app.isPackaged
    const primaryRuntime = development
-@@ -422,6 +439,7 @@ async function main(): Promise<void> {
-   let updateStoppedHost = false
+@@ -436,8 +453,9 @@ async function main(): Promise<void> {
    let updateStopFailure: DesktopHostUncleanExitError | undefined
    let updateState: DesktopUpdateState = { phase: 'idle' }
+   let channelState: DesktopChannelState | undefined
+-  const updatePresentation = (state: DesktopUpdateState) => ({ ...presentDesktopUpdate(state),
++  const updatePresentation = (state: DesktopUpdateState) => ({ ...presentDesktopUpdate(state, app.getVersion()),
+     ...(channelState?.error === undefined ? {} : { configurationError: channelState.error }) })
 +  let linuxUpdatePresentation = presentDesktopUpdate(updateState, app.getVersion())
    const systemLanguages = app.getPreferredSystemLanguages()
    let locale = windowsLanguage === undefined
      ? resolveDesktopStartupLocale(null, systemLanguages) : resolveDesktopLocale(windowsLanguage)
-@@ -612,7 +630,7 @@ async function main(): Promise<void> {
-     updateState = state
-     mandatoryUI?.sync()
-     for (const window of BrowserWindow.getAllWindows()) {
--      window.webContents.send(DESKTOP_IPC.updatesPresentation, presentDesktopUpdate(state))
-+      window.webContents.send(DESKTOP_IPC.updatesPresentation, presentDesktopUpdate(state, app.getVersion()))
-     }
-     if (state.phase === 'error' && state.failedOperation !== 'check') {
-       if (state.failedOperation === 'install' && fileDragStopped && !quitting) {
-@@ -738,6 +756,23 @@ async function main(): Promise<void> {
-   )
+@@ -773,6 +791,23 @@ async function main(): Promise<void> {
+   }
  
    const updateSchedule = new DesktopUpdateSchedule(updates, resolveDesktopUpdateScheduleConfig(process.env))
 +  const publishHarnessUpdate = (): void => {
@@ -4022,14 +4031,14 @@ index d8d0e30c4c..814b17f5ed 100644
 +    }
 +  }
  
-   const downloadUpdate = async (version: string): Promise<DesktopUpdateState> => {
+   const downloadUpdate = async (version: string, revision = updates.revision): Promise<DesktopUpdateState> => {
      void track('desktop_upgrade_click', {})
-@@ -869,7 +904,44 @@ async function main(): Promise<void> {
+@@ -937,7 +972,44 @@ async function main(): Promise<void> {
    })
    ipcMain.handle(DESKTOP_IPC.updatesStatus, (event) => {
      assertProductSender(event)
--    return presentDesktopUpdate(updates.state)
-+    return process.platform === 'linux' ? linuxUpdatePresentation : presentDesktopUpdate(updates.state, app.getVersion())
+-    return updatePresentation(updates.state)
++    return process.platform === 'linux' ? linuxUpdatePresentation : updatePresentation(updates.state)
 +  })
 +  ipcMain.handle(DESKTOP_IPC.harnessUpdatesStatus, (event) => {
 +    assertProductSender(event)
@@ -4070,7 +4079,7 @@ index d8d0e30c4c..814b17f5ed 100644
    })
    ipcMain.handle(DESKTOP_IPC.deviceInfo, (event) => {
      assertProductSender(event)
-@@ -892,11 +964,19 @@ async function main(): Promise<void> {
+@@ -960,7 +1032,14 @@ async function main(): Promise<void> {
    })
    ipcMain.handle(DESKTOP_IPC.updatesOpen, async (event) => {
      assertProductSender(event)
@@ -4085,13 +4094,16 @@ index d8d0e30c4c..814b17f5ed 100644
 +    }
    })
  
+   let configurationPrompt: Promise<void> | undefined
+@@ -1005,6 +1084,7 @@ async function main(): Promise<void> {
    let promptOperation: Promise<void> | undefined
    let policyAuthenticationQueued = false
+   /** Present check results only while their captured channel revision remains current. */
 +  let harnessPromptedTag: string | undefined
    const openUpdatePrompt = (manual = false): Promise<void> => {
-     if (authenticationOperation !== undefined) {
-       policyAuth?.focus(); updateDialog.focus()
-@@ -965,6 +1045,53 @@ async function main(): Promise<void> {
+     if (channelState?.error !== undefined) {
+       return showConfigurationError()
+@@ -1093,6 +1173,53 @@ async function main(): Promise<void> {
      return promptOperation
    }
  
@@ -4145,7 +4157,7 @@ index d8d0e30c4c..814b17f5ed 100644
    let authenticationOperation: Promise<DesktopPolicyState | undefined> | undefined
    const authenticatePolicy = () => {
      if (authenticationOperation !== undefined) { policyAuth?.focus(); updateDialog.focus() }
-@@ -1019,10 +1146,63 @@ async function main(): Promise<void> {
+@@ -1147,10 +1274,63 @@ async function main(): Promise<void> {
    const automaticCheck = (): void => {
      if (!quitting) void mandatoryPolicy?.check('foreground-or-resume').catch((error: unknown) => { console.error(error) })
      if (!quitting) void updateSchedule.check().catch((error: unknown) => { console.error(error) })
@@ -4209,7 +4221,7 @@ index d8d0e30c4c..814b17f5ed 100644
      powerMonitor.off('resume', automaticCheck)
      updates.dispose()
    })
-@@ -1057,9 +1237,28 @@ async function main(): Promise<void> {
+@@ -1208,9 +1388,28 @@ async function main(): Promise<void> {
          click: () => { void showAbout().catch((error: unknown) => { console.error(error) }) } }
        : { label: currentDesktopLocale().messages.aboutMenu, role: 'about' },
      { type: 'separator' },
@@ -4241,7 +4253,7 @@ index d8d0e30c4c..814b17f5ed 100644
      { type: 'separator' },
      ...development ? [
        { label: currentDesktopLocale().messages.reloadPageMenu, role: 'reload' as const },
-@@ -1071,9 +1270,14 @@ async function main(): Promise<void> {
+@@ -1222,9 +1421,14 @@ async function main(): Promise<void> {
      ] : [],
      { role: 'toggleDevTools', label: currentDesktopLocale().messages.toggleDevToolsMenu },
      { type: 'separator' },
@@ -4257,7 +4269,7 @@ index d8d0e30c4c..814b17f5ed 100644
    ]
    const devToolsF12Shortcut: MenuItemConstructorOptions = { role: 'toggleDevTools', visible: false, accelerator: 'F12' }
    const windowsDevToolsShortcuts: MenuItemConstructorOptions[] = [
-@@ -1089,9 +1293,13 @@ async function main(): Promise<void> {
+@@ -1240,9 +1444,13 @@ async function main(): Promise<void> {
      tray?.relabel()
    }
    refreshApplicationMenu()
@@ -4274,7 +4286,7 @@ index d8d0e30c4c..814b17f5ed 100644
      try {
        tray = new DesktopTray({ iconPath: trayIconPath, locale: currentDesktopLocale,
          open: () => { focusPrimaryWindow() }, quit: () => { app.quit() } })
-@@ -1160,8 +1368,9 @@ async function main(): Promise<void> {
+@@ -1311,8 +1519,9 @@ async function main(): Promise<void> {
    }
  
    const hideMainWindow = (window: BrowserWindow): void => {
@@ -4286,7 +4298,7 @@ index d8d0e30c4c..814b17f5ed 100644
        window.once('leave-full-screen', () => { if (!window.isDestroyed()) window.hide() })
        window.setFullScreen(false)
      } else {
-@@ -1173,7 +1382,7 @@ async function main(): Promise<void> {
+@@ -1324,7 +1533,7 @@ async function main(): Promise<void> {
      mainWindow = window
      browserGuests.bind(window, (guest, name) => shortcuts.attachGuest(window, guest, name))
      shortcuts.attach(window)
@@ -4295,7 +4307,7 @@ index d8d0e30c4c..814b17f5ed 100644
      // Closing hides: the page and the Host keep running, and the next show resumes the same document.
      window.on('close', (event) => {
        if (quitting || shellInstallerOwnsQuit || sessionEnding) return
-@@ -1342,7 +1551,7 @@ async function main(): Promise<void> {
+@@ -1495,7 +1704,7 @@ async function main(): Promise<void> {
      if (!hasVisibleWindows) focusPrimaryWindow()
    })
    app.on('window-all-closed', () => {
@@ -4304,7 +4316,7 @@ index d8d0e30c4c..814b17f5ed 100644
    })
    if (process.platform !== 'win32') powerMonitor.on('shutdown', () => { sessionEnding = true })
    const finishQuit = (): void => {
-@@ -1399,16 +1608,24 @@ async function main(): Promise<void> {
+@@ -1552,16 +1761,24 @@ async function main(): Promise<void> {
      ? ('dshMandatoryUpdatePolicy' in manifest ? manifest.dshMandatoryUpdatePolicy : undefined)
      : developmentPolicy === undefined ? undefined : JSON.parse(developmentPolicy) as unknown
    const policyConfig = resolveDesktopPolicyConfig(policyInput, !app.isPackaged)
@@ -4329,15 +4341,15 @@ index d8d0e30c4c..814b17f5ed 100644
      mandatoryPolicy = new DesktopMandatoryUpdatePolicy(policyConfig, {
 -      platform: process.platform as 'win32' | 'darwin', arch: process.arch as 'x64' | 'arm64',
 +      platform: policyPlatform, arch: process.arch as 'x64' | 'arm64',
-       channel: updateChannel,
+       get channel() { return updates.selectedChannel },
        bundledDshVersion: app.isPackaged ? readDesktopRuntime(resources.dsh).release.version : app.getVersion(),
      }, (state) => {
 diff --git a/apps/desktop/src/preload-app.ts b/apps/desktop/src/preload-app.ts
-index 26266b4f1c..606a9e10a1 100644
+index 6b4e989614..c1f2d08933 100644
 --- a/apps/desktop/src/preload-app.ts
 +++ b/apps/desktop/src/preload-app.ts
-@@ -3,7 +3,8 @@ import type { FileSaveResult } from '@deepseek-ai/dsh-client-ui-file-actions/typ
- 
+@@ -4,7 +4,8 @@ import type { FileSaveResult } from '@deepseek-ai/dsh-client-ui-file-actions/typ
+ import type { DesktopChannelState, DesktopChannelChangeResult } from '@deepseek-ai/dsh-client-ui-settings-general/types'
  import type { DesktopShortcutInput, ShortcutConfigSnapshot, ShortcutSaveResult } from '@deepseek-ai/dsh-client-shortcuts/protocol'
  import { contextBridge, ipcRenderer, webUtils } from 'electron'
 -import { DESKTOP_IPC, SCHEME, type DshDesktopProductApi, type DesktopUpdatePresentation } from './ipc.ts'
@@ -4346,7 +4358,7 @@ index 26266b4f1c..606a9e10a1 100644
  import { PLATFORM_IPC } from './platform-ipc.ts'
  import { markDocumentPlatform, syncWindowFullscreen } from './preload-platform.ts'
  import { syncNativeTheme } from './preload-theme.ts'
-@@ -73,6 +74,20 @@ function createProductApi(): DshDesktopProductApi {
+@@ -83,6 +84,20 @@ function createProductApi(): DshDesktopProductApi {
          return () => { ipcRenderer.off(DESKTOP_IPC.updatesPresentation, handle) }
        },
      },
@@ -5575,10 +5587,10 @@ index b2ce416bbc..b4f89dbbad 100644
    readonly locale: () => DesktopLocale
    /** Show and focus the primary window. */
 diff --git a/apps/desktop/src/update-presentation.ts b/apps/desktop/src/update-presentation.ts
-index 670b6eb4b6..3837cca2c2 100644
+index 4fa061f33a..17198d40f3 100644
 --- a/apps/desktop/src/update-presentation.ts
 +++ b/apps/desktop/src/update-presentation.ts
-@@ -42,9 +42,10 @@ export function desktopUpdateErrorSummary(state: DesktopUpdateState, messages: D
+@@ -48,9 +48,10 @@ export function desktopUpdateErrorSummary(state: DesktopUpdateState, messages: D
   * @param state - Main-process updater state.
   * @returns Semantic status without localized copy, diagnostics, or installation controls.
   */
@@ -5792,14 +5804,15 @@ index 67e38da256..a612767f30 100644
 +  expect(JSON.parse(run.stdout)).toMatchObject({ nodeMode: '1' })
 +})
 diff --git a/apps/desktop/tests/desktop-auto-update-environment.spec.ts b/apps/desktop/tests/desktop-auto-update-environment.spec.ts
-index 9fbe629c89..c477e69149 100644
+index 74fabee903..1b6225893f 100644
 --- a/apps/desktop/tests/desktop-auto-update-environment.spec.ts
 +++ b/apps/desktop/tests/desktop-auto-update-environment.spec.ts
-@@ -1,10 +1,12 @@
+@@ -1,11 +1,13 @@
  import { describe, expect, it } from 'vitest'
  import {
 +  DESKTOP_LINUX_UPDATE_ORIGIN,
    desktopBuildRecordFilename,
+   desktopWebsiteInstallerUrl,
    desktopUpdateMetadataFilename,
    resolveDesktopAutoUpdateConfig,
    resolveDesktopAutoUpdateEnvironment,
@@ -5808,7 +5821,7 @@ index 9fbe629c89..c477e69149 100644
    resolveDesktopUploadConfig,
  } from '../scripts/desktop-auto-update-environment.mjs'
  
-@@ -107,15 +109,45 @@ describe('desktop auto-update environment', () => {
+@@ -108,16 +110,46 @@ describe('desktop auto-update environment', () => {
      expect(() => resolveDesktopAutoUpdateEnvironment({
        DSH_DESKTOP_AUTO_UPDATE_ENV: 'staging',
      })).toThrow(/test.*production/u)
@@ -5857,6 +5870,7 @@ index 9fbe629c89..c477e69149 100644
 +    expect(() => desktopUpdateMetadataFilename('1.2.3', 'freebsd')).toThrow(/unsupported metadata platform/u)
    })
  })
+ 
 diff --git a/apps/desktop/tests/desktop-build-paths.spec.ts b/apps/desktop/tests/desktop-build-paths.spec.ts
 index f9891ebb9c..89e01d554b 100644
 --- a/apps/desktop/tests/desktop-build-paths.spec.ts
@@ -6150,10 +6164,10 @@ index 1e438dedf4..8d9424e666 100644
      const { readdirSync, readFileSync } = await import('node:fs')
      const sourceDirectory = new URL('../src/', import.meta.url)
 diff --git a/apps/desktop/tests/main-startup.spec.ts b/apps/desktop/tests/main-startup.spec.ts
-index 3b1e63e00c..84b75be70b 100644
+index 17e16cec09..052cf01d35 100644
 --- a/apps/desktop/tests/main-startup.spec.ts
 +++ b/apps/desktop/tests/main-startup.spec.ts
-@@ -183,6 +183,7 @@ const harness = await vi.hoisted(async () => {
+@@ -186,6 +186,7 @@ const harness = await vi.hoisted(async () => {
      setAppLogsPath: vi.fn(),
      getPath: vi.fn<(name: string) => string>(),
      setAboutPanelOptions: vi.fn<(options: Electron.AboutPanelOptionsOptions) => void>(),
@@ -6161,7 +6175,7 @@ index 3b1e63e00c..84b75be70b 100644
      requestSingleInstanceLock: () => true,
      setAsDefaultProtocolClient: vi.fn(),
      exit: vi.fn(),
-@@ -211,10 +212,17 @@ const harness = await vi.hoisted(async () => {
+@@ -219,10 +220,17 @@ const harness = await vi.hoisted(async () => {
    }
    const backgroundNotice = { close: vi.fn((hide: () => void) => { hide() }), dispose: vi.fn(), markerPath: undefined as string | undefined }
    const shellDialog = { isOpen: false, focus: vi.fn() }
@@ -6177,18 +6191,18 @@ index 3b1e63e00c..84b75be70b 100644
      windows, views, hosts, handlers, app, FakeWindow, FakeView, FakeHost, powerMonitor, nativeTheme, analytics,
 -    trays, FakeTray, backgroundNotice, shellDialog,
 +    trays, FakeTray, backgroundNotice, shellDialog, notifications, FakeNotification,
-     menu, popup, socketHeaders: vi.fn(), loginShell, readLoginShell, updateCheck, updateDownload, updateInstall,
+     menu, popup, socketHeaders: vi.fn(), connectWelcome: vi.fn(), removeLegacyHostCookies: vi.fn(async () => {}), hostCookies: {},
+     loginShell, readLoginShell, updateCheck, updateDownload, updateInstall,
      platformDispose,
-     platformCloseAndWait,
-@@ -316,6 +324,7 @@ vi.mock('electron', () => ({
+@@ -326,6 +334,7 @@ vi.mock('electron', () => ({
      removeHandler: (channel: string) => { harness.handlers.delete(channel) },
    },
    Menu: { setApplicationMenu: harness.menu.setApplicationMenu, buildFromTemplate: harness.menu },
 +  Notification: harness.FakeNotification,
    session: { defaultSession: {
-     on: vi.fn(),
+     on: vi.fn(), cookies: harness.hostCookies,
      setPermissionCheckHandler: vi.fn(), setPermissionRequestHandler: vi.fn(), webRequest: { onBeforeSendHeaders: harness.socketHeaders },
-@@ -563,10 +572,11 @@ describe('desktop main startup', () => {
+@@ -821,10 +830,11 @@ describe('desktop main startup', () => {
      const menu = applicationMenuItems()
      const visible = menu.filter(item => item.visible !== false)
      expect(visible.map(item => item.role === 'quit' ? 'quit' : item.label ?? item.type)).toEqual([
@@ -6202,7 +6216,7 @@ index 3b1e63e00c..84b75be70b 100644
        ...platform === 'darwin' ? [messages.hideApplication, messages.hideOtherApplications, messages.showAllApplications, 'separator'] : [],
        'quit',
      ])
-@@ -589,8 +599,13 @@ describe('desktop main startup', () => {
+@@ -847,8 +857,13 @@ describe('desktop main startup', () => {
      harness.ipcOn.mock.calls.find(([channel]) => channel === DESKTOP_IPC.localeChanged)![1](
        { sender, senderFrame: sender.mainFrame }, nextLocale,
      )
@@ -6218,7 +6232,7 @@ index 3b1e63e00c..84b75be70b 100644
      expect(refreshed.filter(item => item.role === 'toggleDevTools' && item.visible !== false)).toEqual([
        { role: 'toggleDevTools', label: nextLocale === 'en' ? en.toggleDevToolsMenu : zh.toggleDevToolsMenu },
      ])
-@@ -890,7 +905,7 @@ describe('desktop main startup', () => {
+@@ -1148,7 +1163,7 @@ describe('desktop main startup', () => {
      }
    })
  
@@ -6227,16 +6241,19 @@ index 3b1e63e00c..84b75be70b 100644
      vi.spyOn(process, 'platform', 'get').mockReturnValue(platform)
      await import('../src/main.ts')
      await harness.preparing.promise
-@@ -906,12 +921,28 @@ describe('desktop main startup', () => {
+@@ -1164,8 +1179,8 @@ describe('desktop main startup', () => {
          { role: 'toggleDevTools', visible: false, accelerator: 'F12' },
        ])
      } else {
+-      expect(window.options).not.toHaveProperty('backgroundColor')
 -      expect(window.options).not.toHaveProperty('titleBarStyle')
 +      // Linux uses the same overlay caption as Windows; only the palette sync stays Windows-only.
 +      expect(window.options).toMatchObject({ titleBarStyle: 'hidden', titleBarOverlay: { height: WINDOWS_TITLEBAR_HEIGHT } })
        expect(window.options).not.toHaveProperty('vibrancy')
      }
      expect(harness.hosts).toHaveLength(0)
+@@ -1235,6 +1250,21 @@ describe('desktop main startup', () => {
+     expect(harness.nativeTheme.themeSource).toBe('dark')
    })
  
 +  it('keeps the desktop frame and its fullscreen state on an opted-out Linux window', async () => {
@@ -6257,7 +6274,7 @@ index 3b1e63e00c..84b75be70b 100644
    it('serves packaged shell documents instead of rejecting the shell origin', async () => {
      const { serveWebDocument } = await import('../src/web-document.ts')
      vi.mocked(serveWebDocument).mockResolvedValue(new Response('shell document'))
-@@ -947,14 +978,18 @@ describe('desktop main startup', () => {
+@@ -1270,14 +1300,18 @@ describe('desktop main startup', () => {
      expect(sent()).toHaveLength(relayed)
    })
  
@@ -6278,7 +6295,7 @@ index 3b1e63e00c..84b75be70b 100644
    })
  
    it('covers the macOS vibrancy reattach gap with an opaque base while minimized or hidden', async () => {
-@@ -1068,7 +1103,7 @@ describe('desktop main startup', () => {
+@@ -1391,7 +1425,7 @@ describe('desktop main startup', () => {
      expect(() => handler(event, 'application', NaN, 34)).toThrow('invalid popup request')
      const application = handler(event, 'application', 48, 34)
      expect(harness.menu.buildFromTemplate.mock.lastCall![0].map(item => item.label ?? item.type)).toEqual([
@@ -6287,8 +6304,8 @@ index 3b1e63e00c..84b75be70b 100644
      ])
      expect(harness.popup.mock.lastCall![0]).toMatchObject({ window, x: 48, y: 34 })
      expect(harness.popup.mock.lastCall![0].callback).toBeTypeOf('function')
-@@ -1105,8 +1140,11 @@ describe('desktop main startup', () => {
-       : ['Application', 'editMenu'])
+@@ -1439,8 +1473,11 @@ describe('desktop main startup', () => {
+       : undefined)
      const application = template[0]!.submenu as MenuItemConstructorOptions[]
      expect(application.filter(item => item.visible !== false).map(describeItem)).toEqual(platform === 'darwin'
 -      ? ['about', 'separator', en.checkUpdatesMenu, en.cliCommandMenu, 'separator', 'toggleDevTools', 'separator', 'hide', 'hideOthers', 'unhide', 'separator', 'quit']
@@ -6301,7 +6318,7 @@ index 3b1e63e00c..84b75be70b 100644
      expect(harness.menu.setApplicationMenu).toHaveBeenCalledOnce()
    })
  
-@@ -1348,6 +1386,26 @@ describe('desktop main startup', () => {
+@@ -1697,6 +1734,26 @@ describe('desktop main startup', () => {
      expect(harness.trays[0]!.destroy).toHaveBeenCalledOnce()
    })
  
@@ -6328,7 +6345,7 @@ index 3b1e63e00c..84b75be70b 100644
    it('routes closing through the tray confirmation and keeps the Host running', async () => {
      const host = await readyWorkspace()
      const window = harness.windows[0]!
-@@ -1433,6 +1491,131 @@ describe('desktop main startup', () => {
+@@ -1782,6 +1839,131 @@ describe('desktop main startup', () => {
      expect(window.show).toHaveBeenCalledOnce()
    })
  
@@ -6506,7 +6523,7 @@ index ba647d76ac..0f7dabea96 100644
        .toThrow(/cannot use --prepare-only/u)
    })
 diff --git a/apps/desktop/tests/preload-app.spec.ts b/apps/desktop/tests/preload-app.spec.ts
-index 8001ae6fc2..5e8a730870 100644
+index fa3d2386f0..f0e423bee1 100644
 --- a/apps/desktop/tests/preload-app.spec.ts
 +++ b/apps/desktop/tests/preload-app.spec.ts
 @@ -16,6 +16,8 @@ vi.mock('../src/preload-platform.ts', () => ({ markDocumentPlatform: vi.fn(), sy
@@ -7189,7 +7206,7 @@ index 40ed1a0316..a9f93ffaff 100644
      entry: { [name]: `lib/types/${name}.js` },
      plugins: [packagedImportsPlugin(preloadImports)],
 diff --git a/packages/client/ui-directory-picker-native/tests/client-flow.client.spec.tsx b/packages/client/ui-directory-picker-native/tests/client-flow.client.spec.tsx
-index fd3b22d315..1c0e901dc7 100644
+index 9966b719eb..c6ad6eb580 100644
 --- a/packages/client/ui-directory-picker-native/tests/client-flow.client.spec.tsx
 +++ b/packages/client/ui-directory-picker-native/tests/client-flow.client.spec.tsx
 @@ -25,6 +25,8 @@ vi.mock('../../../../apps/desktop/src/preload-platform.ts', () => ({ markDocumen

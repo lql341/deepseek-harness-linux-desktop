@@ -201,7 +201,7 @@ index 0000000000..e431b47ff7
 +  </div>
 +}
 diff --git a/packages/client/ui-settings-general/src/client/SettingsRoot.tsx b/packages/client/ui-settings-general/src/client/SettingsRoot.tsx
-index 980e59a06d..2132f87d8c 100644
+index 95e74201b7..6001faf293 100644
 --- a/packages/client/ui-settings-general/src/client/SettingsRoot.tsx
 +++ b/packages/client/ui-settings-general/src/client/SettingsRoot.tsx
 @@ -24,7 +24,6 @@ import {
@@ -229,7 +229,7 @@ index 980e59a06d..2132f87d8c 100644
    const connectionState = useConnectionState(state => state)
    const previousConnectionState = useRef(connectionState)
    const onboardingSteps = useOnboardingSteps(s => s)
-@@ -241,7 +239,7 @@ export function SettingsRoot(props: SettingsRootComponentProps) {
+@@ -244,7 +242,7 @@ export function SettingsRoot(props: SettingsRootComponentProps) {
            </button>
          </Tooltip> })}
          <ConnectionIndicator
@@ -238,7 +238,7 @@ index 980e59a06d..2132f87d8c 100644
            disconnectedLabel={t('connection.error')}
            connectingLabel={t('connection.connecting')}
            recoveredLabel={t('connection.connected')}
-@@ -249,8 +247,6 @@ export function SettingsRoot(props: SettingsRootComponentProps) {
+@@ -252,8 +250,6 @@ export function SettingsRoot(props: SettingsRootComponentProps) {
            restartActionLabel={t('connection.restart')}
            onReconnect={reconnect}
          />
@@ -248,16 +248,18 @@ index 980e59a06d..2132f87d8c 100644
        {open && (
          <SettingsPanel
 diff --git a/packages/client/ui-settings-general/src/client/index.ts b/packages/client/ui-settings-general/src/client/index.ts
-index 0e6fae5e58..239cdd347d 100644
+index 3ee2c01e05..cf1d86b4f8 100644
 --- a/packages/client/ui-settings-general/src/client/index.ts
 +++ b/packages/client/ui-settings-general/src/client/index.ts
-@@ -33,12 +33,13 @@ import type {
+@@ -33,7 +33,6 @@ import type {
  import type { ShortcutCommandId } from '@deepseek-ai/dsh-client-shortcuts/client'
  import { createSettingsShellStore } from './shell-store.ts'
  import { SettingsRoot } from './SettingsRoot.tsx'
 -import { DesktopUpdateBadge } from './DesktopUpdateIndicator.tsx'
  import type { DesktopUpdateBridge } from '../types.ts'
- import { DesktopUpdateSource } from './desktop-update-source.ts'
+ import { DesktopChannelSource } from './desktop-channel-source.ts'
+ import { DesktopChannelRow, DesktopChannelToast } from './DesktopChannelRow.tsx'
+@@ -41,6 +40,8 @@ import { DesktopUpdateSource } from './desktop-update-source.ts'
  import { CloseLabel, HeaderContent, TriggerContent } from './chrome.tsx'
  import { GeneralSection } from './GeneralSection.tsx'
  import { CurrentVersionRow } from './CurrentVersionRow.tsx'
@@ -266,7 +268,7 @@ index 0e6fae5e58..239cdd347d 100644
  import { DeveloperToolsRow, type DeveloperToolsRowInjected } from './DeveloperToolsRow.tsx'
  import { SettingsDocumentAction } from './SettingsDocumentAction.tsx'
  import type { SettingsDocumentActionInjected } from './SettingsDocumentAction.tsx'
-@@ -103,12 +104,18 @@ export function apply(ctx: ClientContext): void {
+@@ -105,6 +106,17 @@ export function apply(ctx: ClientContext): void {
    const connection = ctx.get('connection') as ConnectionHandle
    const carrier = (globalThis as typeof globalThis & { dshDesktop?: { protocolVersion: number; updates?: DesktopUpdateBridge } }).dshDesktop
    const desktopUpdate = new DesktopUpdateSource(carrier?.protocolVersion === 1 ? carrier.updates : undefined)
@@ -282,6 +284,12 @@ index 0e6fae5e58..239cdd347d 100644
 +    name: 'settings.general.item', id: 'scnet', order: 95, locale: NS,
 +  }, ScnetSettingsRow))
    ctx.effect(() => () => { desktopUpdate.dispose() }, 'ui-settings-general: desktop update carrier')
+   const channelBridge = carrier?.protocolVersion === 1 ? carrier.updates?.channels : undefined
+   if (channelBridge !== undefined) {
+@@ -121,11 +133,6 @@ export function apply(ctx: ClientContext): void {
+     }, DesktopChannelToast))
+   }
+ 
 -  ctx.slots.inject('sidebar.toggle.badge', () => ctx.slots.register({
 -    name: 'sidebar.toggle.badge', locale: NS,
 -    inject: () => ({ hooks: { desktopUpdate: desktopUpdate.store, connectionState: connection.state } }),
@@ -291,10 +299,10 @@ index 0e6fae5e58..239cdd347d 100644
    // seat, and the nav label is a thunk the owner resolves per render — no
    // locale/change re-registration wiring.
 diff --git a/packages/client/ui-settings-general/src/client/locales.ts b/packages/client/ui-settings-general/src/client/locales.ts
-index 58afc6bba7..9291bf0b14 100644
+index a6a6bc28a4..ae63f0404b 100644
 --- a/packages/client/ui-settings-general/src/client/locales.ts
 +++ b/packages/client/ui-settings-general/src/client/locales.ts
-@@ -23,6 +23,24 @@ export const zh = {
+@@ -46,6 +46,24 @@ export const zh = {
    'desktop.update.stopFailed': '未能安全停止任务，更新尚未安装，请稍后重试。',
    'desktop.update.tasksChanged': '有新任务开始运行，请重新确认是否停止任务并更新。',
    'desktop.update.tasksUnavailable': '无法确认任务状态，请在工作区就绪后重试更新。',
@@ -319,7 +327,7 @@ index 58afc6bba7..9291bf0b14 100644
    'title': '设置',
    'close': '关闭',
    'openDocument': '打开配置文件',
-@@ -72,6 +90,24 @@ export const en = {
+@@ -118,6 +136,24 @@ export const en = {
    'desktop.update.stopFailed': 'Could not safely stop the tasks. The update has not been installed. Please try again later.',
    'desktop.update.tasksChanged': 'New tasks have started. Confirm again to stop the tasks and update.',
    'desktop.update.tasksUnavailable': 'Task status is unavailable. Try updating again when the workspace is ready.',
@@ -344,7 +352,7 @@ index 58afc6bba7..9291bf0b14 100644
    'title': 'Settings',
    'close': 'Close',
    'openDocument': 'Open configuration file',
-@@ -139,6 +175,24 @@ export const ja = {
+@@ -208,6 +244,24 @@ export const ja = {
    'hostRelease.unknown': '不明',
    'hostRelease.reload': '再読み込みして新しいバージョンを読み込む',
    'hostRelease.later': '後で',
@@ -369,7 +377,7 @@ index 58afc6bba7..9291bf0b14 100644
  } satisfies Record<keyof typeof en, string>
  
  /** Spanish dictionary, checked against the English keys. */
-@@ -185,6 +239,24 @@ export const es = {
+@@ -277,6 +331,24 @@ export const es = {
    'hostRelease.unknown': 'Desconocido',
    'hostRelease.reload': 'Recargar para cargar la nueva versión.',
    'hostRelease.later': 'Ahora no',
@@ -394,7 +402,7 @@ index 58afc6bba7..9291bf0b14 100644
  } satisfies Record<keyof typeof en, string>
  
  /** French dictionary, checked against the English keys. */
-@@ -231,6 +303,24 @@ export const fr = {
+@@ -346,6 +418,24 @@ export const fr = {
    'hostRelease.unknown': 'Inconnu',
    'hostRelease.reload': 'Recharger pour charger la nouvelle version',
    'hostRelease.later': 'Pas maintenant',
@@ -419,7 +427,7 @@ index 58afc6bba7..9291bf0b14 100644
  } satisfies Record<keyof typeof en, string>
  
  /** German dictionary, checked against the English keys. */
-@@ -277,6 +367,24 @@ export const de = {
+@@ -415,6 +505,24 @@ export const de = {
    'hostRelease.unknown': 'Unbekannt',
    'hostRelease.reload': 'Neu laden, um die neue Version zu laden',
    'hostRelease.later': 'Nicht jetzt',
@@ -444,7 +452,7 @@ index 58afc6bba7..9291bf0b14 100644
  } satisfies Record<keyof typeof en, string>
  
  /** Russian dictionary, checked against the English keys. */
-@@ -323,6 +431,24 @@ export const ru = {
+@@ -484,6 +592,24 @@ export const ru = {
    'hostRelease.unknown': 'Неизвестно',
    'hostRelease.reload': 'Перезагрузите, чтобы загрузить новую версию',
    'hostRelease.later': 'Не сейчас',
@@ -469,7 +477,7 @@ index 58afc6bba7..9291bf0b14 100644
  } satisfies Record<keyof typeof en, string>
  
  /** Portuguese dictionary, checked against the English keys. */
-@@ -369,4 +495,22 @@ export const pt = {
+@@ -553,4 +679,22 @@ export const pt = {
    'hostRelease.unknown': 'Desconhecido',
    'hostRelease.reload': 'Recarregue para carregar a nova versão',
    'hostRelease.later': 'Agora não',
@@ -493,12 +501,12 @@ index 58afc6bba7..9291bf0b14 100644
 +  'scnet.error': 'Não foi possível ler o status do SCNet. Tente novamente.',
  } satisfies Record<keyof typeof en, string>
 diff --git a/packages/client/ui-settings-general/src/types.ts b/packages/client/ui-settings-general/src/types.ts
-index 9aa0ea95e3..d0f684ead9 100644
+index 33edb975e0..2f71edd159 100644
 --- a/packages/client/ui-settings-general/src/types.ts
 +++ b/packages/client/ui-settings-general/src/types.ts
-@@ -34,3 +34,18 @@ export interface DesktopUpdateView {
-   readonly failed: boolean
-   readonly opening: boolean
+@@ -72,3 +72,18 @@ export interface DesktopChannelBridge {
+    */
+   subscribe(listener: (state: DesktopChannelState) => void): () => void
  }
 +
 +/** Redacted local SCNet readiness facts exposed by the Desktop preload. */
@@ -516,10 +524,10 @@ index 9aa0ea95e3..d0f684ead9 100644
 +  setup(): Promise<void>
 +}
 diff --git a/packages/client/ui-settings-general/tests/apply.client.spec.ts b/packages/client/ui-settings-general/tests/apply.client.spec.ts
-index 2b3a09a468..b6f61a279b 100644
+index fd983d46dc..29efc0719a 100644
 --- a/packages/client/ui-settings-general/tests/apply.client.spec.ts
 +++ b/packages/client/ui-settings-general/tests/apply.client.spec.ts
-@@ -109,7 +109,9 @@ describe('ui-settings-general apply', () => {
+@@ -111,7 +111,9 @@ describe('ui-settings-general apply', () => {
      expect(generalLabel(c)).toBe('通用设置')
      expect(c.ctx.slots.spec('settings.general.item')).toEqual({ kind: 'list', scope: 'root' })
      // The shared developer-tool control belongs to General; onboarding remains feature-owned.
@@ -530,7 +538,7 @@ index 2b3a09a468..b6f61a279b 100644
      expect(c.ctx.slots.entries('settings.onboarding').filter(row => row.locale === NS)).toEqual([])
      const developer = developerToolsRowOf(c)
      expect(developer.hooks.developerTools).toBe(c.ctx.configForms.developerTools.enabled)
-@@ -313,7 +315,9 @@ describe('ui-settings-general apply', () => {
+@@ -347,7 +349,9 @@ describe('ui-settings-general apply', () => {
        expect(ownEntries(c, name)[0]).not.toBe(before[index])
      })
      expect(c.ctx.slots.spec('settings.general.item')).toEqual({ kind: 'list', scope: 'root' })
@@ -542,7 +550,7 @@ index 2b3a09a468..b6f61a279b 100644
      const english = localeView('en', 1)
      const chinese = localeView('zh', 2)
 diff --git a/packages/client/ui-settings-general/tests/settings-root.client.spec.tsx b/packages/client/ui-settings-general/tests/settings-root.client.spec.tsx
-index 094ef4787a..eba955daca 100644
+index 7a3e6ba80f..6d5765807d 100644
 --- a/packages/client/ui-settings-general/tests/settings-root.client.spec.tsx
 +++ b/packages/client/ui-settings-general/tests/settings-root.client.spec.tsx
 @@ -183,12 +183,12 @@ function openPanel() {
@@ -562,7 +570,7 @@ index 094ef4787a..eba955daca 100644
        presentation: { phase: 'error', version: presentation.version, failure: 'install' } })
      expect(screen.queryByRole('button', { name: '重试更新' })).toBeNull()
 diff --git a/packages/client/ui-settings-general/tests/shell.client.spec.ts b/packages/client/ui-settings-general/tests/shell.client.spec.ts
-index 4b5776de36..6caa4250c0 100644
+index 75af01b079..0a0946cc3d 100644
 --- a/packages/client/ui-settings-general/tests/shell.client.spec.ts
 +++ b/packages/client/ui-settings-general/tests/shell.client.spec.ts
 @@ -61,8 +61,7 @@ describe('ui-settings-general shell', () => {

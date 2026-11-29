@@ -2,7 +2,7 @@
 
 # 桌面平台功能跟进
 
-2026-11-01 核对上游 `dsh-v0.2.1-rc.5` 与开发提交 `ce7073d51254c26cd63b22a60835b8f948deb447`。本文记录实现和证据，不表示平台能力已完全对齐。
+2026-11-29 核对上游 `dsh-v0.2.2-rc.5`。本文记录实现和证据，不表示平台能力已完全对齐。
 
 ## 稳定基线与公开包
 
@@ -10,13 +10,17 @@
 
 `v0.2.1-rc.5-linux.2` 是第一个由完整补丁系列构建并签名的版本；`v0.2.1-rc.5-linux.1` 早于补丁 0007 到 0011。
 
-## 基线迁移到 dsh-v0.2.2-rc.1
+## 基线迁移到 dsh-v0.2.2-rc.5
 
-固定基线从 `dsh-v0.2.1-rc.5` 迁到 `dsh-v0.2.2-rc.1`，两者相隔 2623 个上游提交；仅 `apps/desktop` 就改动了 229 个文件。系列以六个补丁（0001 到 0006）重新应用到该基线，产出补丁树 `d2d3f5c4c9a7e83a7cf5b2bbb230fdc982fc2786`；在固定 tag 上对整套系列执行 `git apply --3way` 可在本地复现该树。
+固定基线从 `dsh-v0.2.2-rc.1` 迁到 `dsh-v0.2.2-rc.5`，两者相隔 1587 个上游提交；仅 `apps/desktop` 就改动了 171 个文件，其中 `src/` 与 `scripts/` 下的非合并提交有 77 个。新基线把安装渠道从 `latest` 改名为 `stable`，并把更新 HTTP 执行器移到 `src/updates/electron-updater/` 下，因此补丁 0001 改为同时保留这两处变化，而不是直接替换。
+
+系列以六个补丁（0001 到 0006）重新应用到该基线，产出补丁树 `4d9033d968a2a9e8e68c81f0db21ef462cbcc257`；在固定 tag 上对整套系列执行 `git apply --3way` 可在本地复现该树。
+
+rc.2 到 rc.5 这条线主要是共享代码，另有三处桌面外壳领域需要 Linux 构建保持同步：由 Host 驱动的启动外观（主题改为读 Host 设置而不是本地缓存）、设置文件重载与渠道模型（渠道切换后会立即触发强制更新策略检查），以及打包脚本中的分段发布灰度和官网安装包发布。Linux 移植保留自己的发布源，不采用 macOS/Windows 的发布路径。
 
 新基线已自带原先由三个补丁回移的能力，因此它们被移除：插件操作历史（原 0009）、崩溃恢复菜单与更新视图（原 0007），以及更新呈现的拆分。保留下来的是 Linux 专有工作：移植本体、更新门禁、SCNet 配置动作、设置页拥有的更新与 SCNet 动作、签名发布信任链，以及一处打包修复：新基线把 `lib/operation-report-worker.js` 留在 `app.asar` 内，而原生 Worker 线程需要物理文件，因此补丁 0006 解包它并改写入口路径。
 
-本系列在任何发布运行之前的本地证据：完整 `pnpm run typecheck` 五道 gate 全部通过；`vitest run apps/desktop packages/client/ui-settings-general` 通过 2181 项测试，另有 2 项在本机未打补丁的基线上同样失败（`macos-notarization-proxy` 与 `prepare-runtime-patches`，均依赖环境）；deb 构建为 `deepseek-harness-0.2.2-rc.1-linux-amd64.deb`，290989204 字节，包含 Linux 依赖集和 `dsh://` 桌面项。之后工作区 lint（`pnpm run lint`）以及本系列涉及文件的聚焦用例均通过。`v0.2.2-rc.1-linux.1` 的发布运行是把这些证据变成 release 的关口。
+本系列在 2026-11-29 任何发布运行之前的本地证据：完整 `pnpm run typecheck` 五道 gate 全部通过；`vitest run apps/desktop packages/client/ui-settings-general` 通过 2438 项测试，另有 1 项 `prepare-runtime-patches` 失败——它只在主机繁忙时超时，在同一棵树上单独运行可通过；`pnpm --dir apps/desktop run check:package` 解析出 `linux-x64 0.2.2-rc.5`；deb 构建为 `deepseek-harness-0.2.2-rc.5-linux-amd64.deb`，295975436 字节，SHA256 为 `e22d4deb8fcf0c59a9e1e3f062be6cc99499519fc045c43b72eba7c9d8f4d8fa`，包含 Linux 依赖集、`tray.png`、解包的 `lib/operation-report-worker.js` 与 `landlock-run`，以及 `dsh://` 桌面项。在该 deb 上，`ci/scnet-release-audit.mjs` 六项检查全部通过（56 个 Bundle 文件与签名描述符一致），`ci/desktop-operation-audit.mjs` 成功运行随包管理器、诊断解析器和物理 Worker，解包后的 Electron 以 Node 模式报告 Electron 44.7.0 与 Node 24.21.0，包内清单声明 `com.deepseek.harness`、渠道 `nightly` 和上游 homepage。下一个 tag 的发布运行是把这些证据变成 release 的关口。
 
 ## 已发布系列中实现
 
