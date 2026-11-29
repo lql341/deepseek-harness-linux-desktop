@@ -248,10 +248,10 @@ index 95e74201b7..6001faf293 100644
        {open && (
          <SettingsPanel
 diff --git a/packages/client/ui-settings-general/src/client/index.ts b/packages/client/ui-settings-general/src/client/index.ts
-index 3ee2c01e05..cf1d86b4f8 100644
+index 3ee2c01e05..54df435626 100644
 --- a/packages/client/ui-settings-general/src/client/index.ts
 +++ b/packages/client/ui-settings-general/src/client/index.ts
-@@ -33,7 +33,6 @@ import type {
+@@ -33,14 +33,16 @@ import type {
  import type { ShortcutCommandId } from '@deepseek-ai/dsh-client-shortcuts/client'
  import { createSettingsShellStore } from './shell-store.ts'
  import { SettingsRoot } from './SettingsRoot.tsx'
@@ -259,7 +259,8 @@ index 3ee2c01e05..cf1d86b4f8 100644
  import type { DesktopUpdateBridge } from '../types.ts'
  import { DesktopChannelSource } from './desktop-channel-source.ts'
  import { DesktopChannelRow, DesktopChannelToast } from './DesktopChannelRow.tsx'
-@@ -41,6 +40,8 @@ import { DesktopUpdateSource } from './desktop-update-source.ts'
++import { DesktopUpdateBadge } from './DesktopUpdateIndicator.tsx'
+ import { DesktopUpdateSource } from './desktop-update-source.ts'
  import { CloseLabel, HeaderContent, TriggerContent } from './chrome.tsx'
  import { GeneralSection } from './GeneralSection.tsx'
  import { CurrentVersionRow } from './CurrentVersionRow.tsx'
@@ -268,7 +269,7 @@ index 3ee2c01e05..cf1d86b4f8 100644
  import { DeveloperToolsRow, type DeveloperToolsRowInjected } from './DeveloperToolsRow.tsx'
  import { SettingsDocumentAction } from './SettingsDocumentAction.tsx'
  import type { SettingsDocumentActionInjected } from './SettingsDocumentAction.tsx'
-@@ -105,6 +106,17 @@ export function apply(ctx: ClientContext): void {
+@@ -105,6 +107,17 @@ export function apply(ctx: ClientContext): void {
    const connection = ctx.get('connection') as ConnectionHandle
    const carrier = (globalThis as typeof globalThis & { dshDesktop?: { protocolVersion: number; updates?: DesktopUpdateBridge } }).dshDesktop
    const desktopUpdate = new DesktopUpdateSource(carrier?.protocolVersion === 1 ? carrier.updates : undefined)
@@ -286,18 +287,6 @@ index 3ee2c01e05..cf1d86b4f8 100644
    ctx.effect(() => () => { desktopUpdate.dispose() }, 'ui-settings-general: desktop update carrier')
    const channelBridge = carrier?.protocolVersion === 1 ? carrier.updates?.channels : undefined
    if (channelBridge !== undefined) {
-@@ -121,11 +133,6 @@ export function apply(ctx: ClientContext): void {
-     }, DesktopChannelToast))
-   }
- 
--  ctx.slots.inject('sidebar.toggle.badge', () => ctx.slots.register({
--    name: 'sidebar.toggle.badge', locale: NS,
--    inject: () => ({ hooks: { desktopUpdate: desktopUpdate.store, connectionState: connection.state } }),
--  }, DesktopUpdateBadge))
--
-   // Copy freshness is framework-owned: components read the standard `t`
-   // seat, and the nav label is a thunk the owner resolves per render — no
-   // locale/change re-registration wiring.
 diff --git a/packages/client/ui-settings-general/src/client/locales.ts b/packages/client/ui-settings-general/src/client/locales.ts
 index a6a6bc28a4..ae63f0404b 100644
 --- a/packages/client/ui-settings-general/src/client/locales.ts
@@ -569,17 +558,16 @@ index 7a3e6ba80f..6d5765807d 100644
      f.setDesktopUpdate({ failed: false, opening: false,
        presentation: { phase: 'error', version: presentation.version, failure: 'install' } })
      expect(screen.queryByRole('button', { name: '重试更新' })).toBeNull()
-diff --git a/packages/client/ui-settings-general/tests/shell.client.spec.ts b/packages/client/ui-settings-general/tests/shell.client.spec.ts
-index 75af01b079..0a0946cc3d 100644
---- a/packages/client/ui-settings-general/tests/shell.client.spec.ts
-+++ b/packages/client/ui-settings-general/tests/shell.client.spec.ts
-@@ -61,8 +61,7 @@ describe('ui-settings-general shell', () => {
-     onTestFinished(() => { vi.unstubAllGlobals(); initial.resolve({ phase: 'idle' }) })
-     const c = await start()
-     const row = injectedOf(c)
--    const badge = (c.ctx.slots.entries('sidebar.toggle.badge')[0]!.inject as () => Pick<SettingsRootInjected, 'hooks'>)()
--    expect(badge.hooks.desktopUpdate).toBe(row.hooks.desktopUpdate)
-+    expect(c.ctx.slots.entries('sidebar.toggle.badge')).toHaveLength(0)
-     expect(subscribe).toHaveBeenCalledOnce()
-     const status = { phase: 'available' as const, version: '1.0.1' }
-     publish!(status)
+diff --git a/packages/extensions/cordis-client-runner/src/client/slot-catalog.ts b/packages/extensions/cordis-client-runner/src/client/slot-catalog.ts
+index 617b47fe2f..fd3a26b0f0 100644
+--- a/packages/extensions/cordis-client-runner/src/client/slot-catalog.ts
++++ b/packages/extensions/cordis-client-runner/src/client/slot-catalog.ts
+@@ -3456,6 +3456,8 @@ export const CLIENT_SLOT_API: readonly ClientSlotEntry[] = [
+       'client-ui-permission-presets PermissionRow id \'permission\'',
+       'client-ui-settings-general DeveloperToolsRow id \'developer-tools\'',
+       'client-ui-settings-general CurrentVersionRow id \'current-version\'',
++      'client-ui-settings-general DesktopUpdateSettingsRow id \'desktop-update\'',
++      'client-ui-settings-general ScnetSettingsRow id \'scnet\'',
+       'client-ui-settings-general DesktopChannelRow id \'desktop-update-channel\'',
+       'client-ui-settings-session-log UploadRow',
+       'client-ui-shortcuts ShortcutsRow id \'shortcuts\'',

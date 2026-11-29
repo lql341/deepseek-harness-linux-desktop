@@ -6,7 +6,7 @@
 
 不包含真实 HTTP 认证、issuer/endpoint/回调注册、client ID/secret、access/refresh token、AK/SK 或私有主机，也不包含桌面的 Node/Python/Bash/SSH/Notebook 执行能力。
 
-源头是已发布的 `dsh-scnet@0.6.13` connector contract。变更从 canonical `scnet-hpc` 开始，经 `dsh-scnet` 再进入移动适配器。
+源头是已发布的 `dsh-scnet@0.6.18` connector contract。变更从 canonical `scnet-hpc` 开始，经 `dsh-scnet` 再进入移动适配器。
 
 ## 离线检查
 

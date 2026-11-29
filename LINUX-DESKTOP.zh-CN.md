@@ -4,7 +4,7 @@
 
 ## 0. 范围
 
-本文记录固定基线（当前为 `dsh-v0.2.2-rc.5`）的构建与验收流程，固定携带 `dsh-scnet@0.6.13`；实际构建始终从 ci/upstream-base-tag 读取当前固定 tag。[README](README.zh.md)区分源码能力和已发布的 `v0.2.2-rc.1-linux.1` 包。历史 0.2.0 主题补丁已归档，不得混入当前补丁线。
+本文记录固定基线（当前为 `dsh-v0.2.2-rc.5`）的构建与验收流程，携带 `dsh-scnet@0.6.18`（版本只在 `apps/desktop/src/scnet-bundle.ts` 一个常量声明）；实际构建始终从 ci/upstream-base-tag 读取当前固定 tag。[README](README.zh.md)区分源码能力和已发布的 `v0.2.2-rc.1-linux.1` 包。历史 0.2.0 主题补丁已归档，不得混入当前补丁线。
 
 ## 1. 构建前置
 
@@ -32,7 +32,7 @@ git -C "$SRC" write-tree
 ls -lh "$ARTIFACTS"/*.deb
 node "$PATCH_REPO/ci/scnet-release-audit.mjs" \
   --deb "$(find "$ARTIFACTS" -maxdepth 1 -name '*.deb' -print -quit)" \
-  --package-set "$TARGET_DIR/package-set" --expected-version 0.6.13 --require-setup true
+  --package-set "$TARGET_DIR/package-set" --expected-version 0.6.18 --require-setup true
 sudo apt-get install --reinstall "$ARTIFACTS"/deepseek-harness-*-linux-amd64.deb
 deepseek-harness
 ```

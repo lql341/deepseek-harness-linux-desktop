@@ -32,7 +32,7 @@ this snapshot). Apply the active patches/*.patch with git apply --3way in order
 on a clean checkout. Record the staged patched tree with git write-tree; HEAD
 still names the upstream base. Express every upstream change as a new patch.
 
-Desktop bundles dsh-scnet@0.6.13 and delivers client/Harness updates together.
+Desktop bundles dsh-scnet@0.6.18 and delivers client/Harness updates together.
 Keep update and Configure SCNet actions in settings. Preserve explicit disabled
 and custom profiles. Patch 0007 adds DevTools/report retrieval/update views.
 Patch 0008 repairs the ASAR external-Python setup path, terminal visibility and

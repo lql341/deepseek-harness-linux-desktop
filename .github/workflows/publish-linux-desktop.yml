@@ -141,7 +141,6 @@ jobs:
           node "$GITHUB_WORKSPACE/ci/scnet-release-audit.mjs" \
             --deb "${debs[0]}" \
             --package-set "apps/desktop/.desktop-build/targets/linux-x64/package-set" \
-            --expected-version 0.6.13 \
             --require-setup true \
             --output "$GITHUB_WORKSPACE/scnet-release-audit.json"
           sudo apt-get update -q

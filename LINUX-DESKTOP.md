@@ -4,7 +4,7 @@ English | [中文](LINUX-DESKTOP.zh-CN.md)
 
 ## 0. Scope
 
-This guide records the build and acceptance flow for the pinned base, currently `dsh-v0.2.2-rc.5`, including fixed `dsh-scnet@0.6.13`. Builds always read the current pinned tag from ci/upstream-base-tag. [README](README.md) distinguishes source capabilities from the published `v0.2.2-rc.1-linux.1` release. Historical 0.2.0 topic patches are archived and must not be mixed into the active series.
+This guide records the build and acceptance flow for the pinned base, currently `dsh-v0.2.2-rc.5`, including `dsh-scnet@0.6.18` from the single constant in `apps/desktop/src/scnet-bundle.ts`. Builds always read the current pinned tag from ci/upstream-base-tag. [README](README.md) distinguishes source capabilities from the published `v0.2.2-rc.1-linux.1` release. Historical 0.2.0 topic patches are archived and must not be mixed into the active series.
 
 ## 1. Build prerequisites
 
@@ -32,7 +32,7 @@ git -C "$SRC" write-tree
 ls -lh "$ARTIFACTS"/*.deb
 node "$PATCH_REPO/ci/scnet-release-audit.mjs" \
   --deb "$(find "$ARTIFACTS" -maxdepth 1 -name '*.deb' -print -quit)" \
-  --package-set "$TARGET_DIR/package-set" --expected-version 0.6.13 --require-setup true
+  --package-set "$TARGET_DIR/package-set" --expected-version 0.6.18 --require-setup true
 sudo apt-get install --reinstall "$ARTIFACTS"/deepseek-harness-*-linux-amd64.deb
 deepseek-harness
 ```
