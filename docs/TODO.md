@@ -12,17 +12,18 @@ The tracked goal is parity with the official `dsh-v0.2.2-rc.5` desktop release o
 
 | Item | Value |
 | --- | --- |
-| Release | `v0.2.2-rc.1-linux.1` |
-| Upstream base | `dsh-v0.2.2-rc.1` |
+| Release | `v0.2.2-rc.5-linux.1` |
+| Upstream base | `dsh-v0.2.2-rc.5` |
+| Bundled SCNet | `dsh-scnet@0.6.18` |
 | Patch series | 0001 to 0006 |
-| Build commit | `1915bd4f9a97b0b74a75ea82e4fb8c0297a45518` |
-| Patched tree | `58d63c11500bdbeef6f3221756b0c307a65a5bf6` |
-| Release run | 42448101556 |
-| Latest | Yes; every release in this repository becomes latest, and this one replaced `v0.2.1-rc.2-linux.4` |
-| Verification run | Every step up to `Build deb` passes; the gate then stops at a GitHub 504 for the Electron archive. The packaging step now retries, so the next run records the real result |
-| Acceptance run | None recorded through `ci/real-desktop-acceptance.sh`; the release owner installed the published deb on a real Linux desktop and confirmed it runs |
+| Build commit | `d882503` |
+| Patched tree | `d7fa60c215aa07bec6a5baf09cd0f248eebe2849` |
+| Release run | 46247032299 |
+| Latest | Yes; every release in this repository becomes latest, and this one replaced `v0.2.2-rc.1-linux.1` |
+| Verification run | 46245355341 is green through every step: generated contracts, typecheck, desktop and settings regressions, documentation and lint, deb build, installed-deb session and the acceptance kit |
+| Acceptance run | The acceptance kit ran headless in the publish run; interactive X11/Wayland focus, drag, tray and notification checks remain a real-desktop pass |
 
-The table above describes the published package. The previous release `v0.2.1-rc.5-linux.2` and its eleven-patch series stay archived in git history.
+The table above describes the published package. The previous release `v0.2.2-rc.1-linux.1` and the `v0.2.1-rc.5-linux.2` series stay archived in git history.
 
 ## Current series
 
@@ -31,7 +32,8 @@ The table above describes the published package. The previous release `v0.2.1-rc
 | Pinned base | `dsh-v0.2.2-rc.5` |
 | Patch series | 0001 to 0006 |
 | Patched tree | `d7fa60c215aa07bec6a5baf09cd0f248eebe2849` |
-| Next release tag | None; a new tag is needed only when a patch changes |
+| Bundled SCNet | `dsh-scnet@0.6.18`, declared once in `apps/desktop/src/scnet-bundle.ts` |
+| Next release tag | `v0.2.2-rc.5-linux.2` when a patch changes |
 
 The active series re-applies the Linux port to the newer base. Six topics remain because the newer base already ships the plugin operation history, the recovery menus, the update views and the release rollouts that earlier series carried as backports, and the newest base still packs the operation-report worker, which patch 0006 unpacks again before it loads. A local `apply.sh` plus `git write-tree` reproduces the tree above; it differs from the released tree only by documentation records added after the release run.
 
@@ -39,7 +41,6 @@ The active series re-applies the Linux port to the newer base. Six topics remain
 
 | Item | State | Owner | Exit gate |
 | --- | --- | --- | --- |
-| Green verification run for this release | Open | Release owner | A `Linux desktop verification` run for the released series finishes green, and its ID replaces the note above |
 | Recorded acceptance tarballs | Open and optional | Desktop owner | `ci/real-desktop-acceptance.sh` tarballs from one X11 and one Wayland session recorded in the follow-up |
 | Silent-breakage checks | Open | Desktop owner | A packaged-artifact assertion that `lib/operation-report-worker.js` exists unpacked beside `app.asar`, so the next base cannot reintroduce the failure the release audit caught |
 
