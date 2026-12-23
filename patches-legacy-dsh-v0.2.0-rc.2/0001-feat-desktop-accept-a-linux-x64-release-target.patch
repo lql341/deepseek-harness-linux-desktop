@@ -35,7 +35,7 @@ diff --git a/.gitignore b/.gitignore
 index 86e330f..f872a4c 100644
 --- a/.gitignore
 +++ b/.gitignore
-@@ -2,6 +2,7 @@ CLAUDE.local.md
+@@ -2,6 +2,7 @@
  .env
  apps/desktop/.env.windows
  apps/desktop/.env.macos

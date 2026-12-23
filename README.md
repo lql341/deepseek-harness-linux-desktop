@@ -82,4 +82,4 @@ Only Linux x64 deb delivery is currently maintained here. macOS Dock/vibrancy, W
 
 ## License
 
-[MIT](LICENSE). Upstream copyright (c) 2026 DeepSeek is retained. The project is an unofficial patch set; upstream is evolving and newer tags may require conflict resolution.
+[MITNC-1.0](LICENSE) for this patch set; upstream DeepSeek Harness copyright (c) 2026 DeepSeek is retained under MIT. The project is an unofficial patch set; upstream is evolving and newer tags may require conflict resolution.

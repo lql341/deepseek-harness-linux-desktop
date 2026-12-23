@@ -82,4 +82,4 @@ PR 和相关 main push 会应用补丁、检查全仓类型、运行定向桌面
 
 ## 许可
 
-[MIT](LICENSE)，保留上游 Copyright (c) 2026 DeepSeek。本项目为非官方补丁集；上游持续演进，升级 tag 时可能需要解决冲突。
+本补丁集采用 [MITNC-1.0](LICENSE)，上游 DeepSeek Harness 的 Copyright (c) 2026 DeepSeek 按 MIT 许可保留。本项目为非官方补丁集；上游持续演进，升级 tag 时可能需要解决冲突。
