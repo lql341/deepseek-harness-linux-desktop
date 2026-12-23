@@ -16,7 +16,7 @@ The tracked goal is parity with the official `dsh-v0.2.2-rc.5` desktop release o
 | Upstream base | `dsh-v0.2.2-rc.5` |
 | Bundled SCNet | `dsh-scnet@0.6.18` |
 | Patch series | 0001 to 0006 |
-| Build commit | `d882503` |
+| Build commit | `1eb9640` |
 | Patched tree | `d7fa60c215aa07bec6a5baf09cd0f248eebe2849` |
 | Release run | 46247032299 |
 | Latest | Yes; every release in this repository becomes latest, and this one replaced `v0.2.2-rc.1-linux.1` |

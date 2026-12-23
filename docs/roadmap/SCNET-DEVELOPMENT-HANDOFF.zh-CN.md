@@ -10,10 +10,10 @@
 | --- | --- |
 | 上游基线 | `dsh-v0.2.1-rc.5`，由 `ci/upstream-base-tag` 读取 |
 | Bundle | `dsh-scnet@0.6.18`，连接器词汇版本 `0.1.0` |
-| 最近合并的桌面回移 | PR #6，main 提交 `c23d3cb6c849307d6eaaa2640016ec9b26436c8c` |
+| 最近合并的桌面回移 | PR #6，main 提交 `ca5cf9f0f8bb6c4f489dce3ad2c6b894ee5708bb` |
 | PR 验证 | Run `41278271808`：十组/268 项测试、全仓类型、构建、deb 审计和安装后 Xvfb 会话通过 |
 | main 验证 | Run `41274912984`：通过 |
-| 已验证公开预发布 | `v0.2.1-rc.5-linux.2`，构建提交 `32a509c6e5db91d6210f4fe23d4f9290c0df310a` |
+| 已验证公开预发布 | `v0.2.1-rc.5-linux.2`，构建提交 `3bf3153f16baca23abd55699eb64ee4e75dba5ef` |
 | 发布验证 | Run `41311729795`：通过 |
 | 已发 deb SHA-256 | `6b7dc77e7757826e20d60834ae87c812411d2e3cb79ff22a9a3cefc4d1491cb3` |
 

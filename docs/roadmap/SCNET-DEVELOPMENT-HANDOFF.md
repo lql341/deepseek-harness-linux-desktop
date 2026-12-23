@@ -10,10 +10,10 @@ Updated 2026-11-01. Status: `in progress`. Repositories: Linux Desktop and `dsh-
 | --- | --- |
 | Upstream base | `dsh-v0.2.1-rc.5`, read from `ci/upstream-base-tag` |
 | Bundle | `dsh-scnet@0.6.18`; connector vocabulary `0.1.0` |
-| Last merged desktop backport | PR #6, main commit `c23d3cb6c849307d6eaaa2640016ec9b26436c8c` |
+| Last merged desktop backport | PR #6, main commit `ca5cf9f0f8bb6c4f489dce3ad2c6b894ee5708bb` |
 | PR verification | Run `41278271808`: ten suites/268 tests, full typecheck, build, deb audit and installed Xvfb session passed |
 | Main verification | Run `41274912984`: passed |
-| Verified public prerelease | `v0.2.1-rc.5-linux.2`, built from `32a509c6e5db91d6210f4fe23d4f9290c0df310a` |
+| Verified public prerelease | `v0.2.1-rc.5-linux.2`, built from `3bf3153f16baca23abd55699eb64ee4e75dba5ef` |
 | Publish verification | Run `41311729795`: passed |
 | Released deb SHA-256 | `6b7dc77e7757826e20d60834ae87c812411d2e3cb79ff22a9a3cefc4d1491cb3` |
 
